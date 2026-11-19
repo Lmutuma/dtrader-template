@@ -1,4 +1,4 @@
-import { getApiV4BaseUrl, getAppId } from '@deriv/shared';
+import { getApiV4BaseUrl } from '@deriv/shared';
 
 import { getStoredToken, refreshAccessToken } from './oauth';
 
@@ -21,7 +21,6 @@ const getHeaders = (includeContentType = true): HeadersInit => {
     const token = getStoredToken();
     if (!token) throw new Error('No access token — user must log in');
     return {
-        'Deriv-App-ID': String(getAppId()),
         Authorization: `Bearer ${token}`,
         ...(includeContentType && { 'Content-Type': 'application/json' }),
     };
@@ -61,7 +60,6 @@ export const createAccount = async (params: {
 /**
  * POST /trading/v1/options/accounts/{id}/otp
  * Returns the ready-to-use authenticated WebSocket URL.
- * Fetch this immediately before opening the socket — do not cache.
  */
 export const fetchOTP = async (account_id: string): Promise<string> => {
     const res = await apiFetch(
@@ -82,7 +80,7 @@ export const resetDemoBalance = async (account_id: string): Promise<TAccount> =>
     const res = await apiFetch(
         `${getApiV4BaseUrl()}/trading/v1/options/accounts/${account_id}/reset-demo-balance`,
         { method: 'POST' },
-        false // no Content-Type — endpoint accepts no body
+        false
     );
     if (!res.ok) throw new Error(`resetDemoBalance failed: ${res.status}`);
     return (await res.json()).data;

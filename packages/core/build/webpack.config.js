@@ -21,6 +21,7 @@ module.exports = function (env) {
             },
             host: 'localhost',
             server: 'https',
+            allowedHosts: ['gibson-edited-santa-subjects.trycloudflare.com'],
 
             port: 8443,
             historyApiFallback: true,

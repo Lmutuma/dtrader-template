@@ -22,7 +22,7 @@ const BinarySocketBase = (() => {
     // null means unauthenticated — fall back to public endpoint built from brand.config.json.
     // Evaluated lazily (not at module load time) so window.location is available.
     const getPublicWSUrl = () => {
-        const base = getApiV4BaseUrl(); // e.g. "https://api.derivws.com"
+        const base = getApiV4BaseUrl();
         return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public`;
     };
     let configured_ws_url = null;
