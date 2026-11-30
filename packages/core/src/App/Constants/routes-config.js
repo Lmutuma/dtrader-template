@@ -21,6 +21,8 @@ const AIAnalysis = React.lazy(() => import(/* webpackChunkName: "ai-analysis" */
 
 const AutoTrader = React.lazy(() => import(/* webpackChunkName: "auto-trader" */ 'Modules/AutoTrader'));
 
+const Connect = React.lazy(() => import(/* webpackChunkName: "connect" */ 'Modules/Connect'));
+
 const Trader = React.lazy(() => import(/* webpackChunkName: "trader" */ '@deriv/trader'));
 
 const Reports = React.lazy(() => import(/* webpackChunkName: "reports" */ '@deriv/reports'));
@@ -57,6 +59,12 @@ const getModules = () => {
                     protected: true,
                 },
             ],
+        },
+        {
+            path: routes.connect,
+            component: Connect,
+            getTitle: () => localize('Connect Account'),
+            protected: false,
         },
         {
             path: routes.auto_trader,
