@@ -1,3 +1,16 @@
+export const generateOAuthURL = (): string => {
+    const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: '34kgWRP3sX6rJ4OwcCStk',
+        redirect_uri: 'https://localhost:8443/',
+        scope: 'trade',
+        state: 'test123',
+        code_challenge: 'testchallenge123',
+        code_challenge_method: 'S256',
+    });
+    return `https://auth.deriv.com/oauth2/auth?${params.toString()}`;
+};
+
 const TOKEN_ENDPOINT = 'https://auth.deriv.com/oauth2/token';
 const CLIENT_ID = '34kgWRP3sX6rJ4OwcCStk';
 const REDIRECT_URI = 'https://localhost:8443/';

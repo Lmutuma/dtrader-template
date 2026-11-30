@@ -50,15 +50,15 @@
         "production": 16929
     },
     "colors": {
-        "primary": "#118e1c",
-        "secondary": "#85acb0",
-        "tertiary": "#ff6b35",
-        "success": "#4bb4b3",
-        "danger": "#ec3f3f",
-        "warning": "#ffad3a",
-        "info": "#2196f3",
-        "neutral": "#999999",
-        "black": "#181c25",
+        "primary": "#1e40af",
+        "secondary": "#3b82f6",
+        "tertiary": "#0ea5e9",
+        "success": "#10b981",
+        "danger": "#ef4444",
+        "warning": "#f59e0b",
+        "info": "#0ea5e9",
+        "neutral": "#64748b",
+        "black": "#0f172a",
         "white": "#ffffff"
     },
     "color_variants": {
