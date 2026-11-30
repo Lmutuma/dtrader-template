@@ -8,6 +8,7 @@ export type TAutoTraderConfig = {
     max_trades: number;
     stop_after_loss: number;
     daily_loss_limit: number;
+    take_profit: number;
     contract_type: string;
     duration: number;
 };
@@ -78,6 +79,20 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
                     type='number'
                     value={String(config.daily_loss_limit)}
                     onChange={handle_numeric('daily_loss_limit')}
+                    disabled={disabled}
+                    min='0'
+                    step='1'
+                />
+            </div>
+
+            <div className='auto-trader-settings__field'>
+                <Text as='label' size='xs' className='auto-trader-settings__label'>
+                    {localize('Take Profit (USD)')}
+                </Text>
+                <Input
+                    type='number'
+                    value={String(config.take_profit)}
+                    onChange={handle_numeric('take_profit')}
                     disabled={disabled}
                     min='0'
                     step='1'

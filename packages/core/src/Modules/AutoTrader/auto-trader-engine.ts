@@ -22,15 +22,15 @@ const DEFAULT_CONFIG: TAutoTraderConfig = {
     max_trades: 10,
     stop_after_loss: 3,
     daily_loss_limit: 50,
+    take_profit: 20,
     contract_type: 'CALL',
     duration: 5,
 };
 
-// Placeholder engine — will call real buy() once OAuth is unblocked.
-// Right now, it simulates trades with a random result to prove the loop works.
-
 const placeholder_trade = async (): Promise<'win' | 'loss'> => {
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => {
+        setTimeout(resolve, 1500);
+    });
     return Math.random() < 0.5 ? 'win' : 'loss';
 };
 
@@ -77,7 +77,6 @@ export const useAutoTraderEngine = () => {
         let daily = 0;
 
         while (running_ref.current) {
-            // Check stop conditions before next trade
             if (trades >= config.max_trades) {
                 stop_with_reason(`Max trades reached (${config.max_trades})`);
                 return;
@@ -90,19 +89,21 @@ export const useAutoTraderEngine = () => {
                 stop_with_reason(`Daily loss limit reached ($${config.daily_loss_limit})`);
                 return;
             }
+            if (config.take_profit > 0 && pnl >= config.take_profit) {
+                stop_with_reason(`Take profit reached ($${pnl.toFixed(2)})`);
+                return;
+            }
 
-            // Simulate trade (replace with real BinarySocket buy() when auth is ready)
-            // Sequential trades are intentional: one must complete before the next starts
             // eslint-disable-next-line no-await-in-loop
             const result = await placeholder_trade();
-            if (!running_ref.current) return; // user stopped mid-trade
+            if (!running_ref.current) return;
 
             trades += 1;
             set_trades_executed(trades);
             set_last_trade_result(result);
 
             if (result === 'win') {
-                pnl += config.stake * 0.9; // ~90% payout on Deriv
+                pnl += config.stake * 0.9;
                 set_session_pnl(pnl);
                 losses = 0;
                 set_consecutive_losses(0);
