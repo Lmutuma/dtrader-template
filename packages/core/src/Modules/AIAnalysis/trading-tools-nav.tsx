@@ -69,7 +69,7 @@ const TradingToolsNav = () => {
             return;
         }
 
-        const is_on_trade_route = location.pathname === routes.index || location.pathname.startsWith('/contract');
+        const is_on_trade_route = location.pathname === routes.trade || location.pathname.startsWith('/contract');
         if (!is_on_trade_route) return;
 
         let cancelled = false;
@@ -109,7 +109,7 @@ const TradingToolsNav = () => {
 
     const go_to_ai = () => history.push(`${routes.ai_analysis}?symbol=${encodeURIComponent(current_symbol)}`);
     const go_to_auto_trader = () => history.push(routes.auto_trader);
-    const go_to_trade = () => history.push(routes.index);
+    const go_to_trade = () => history.push(routes.trade);
 
     // Back-to-trade button on AI Analysis page
     if (is_on_ai_page) {
@@ -130,7 +130,7 @@ const TradingToolsNav = () => {
     // On the Auto-Trader page, the page has its own Back button, no need to render here
     if (is_on_auto_trader_page) return null;
 
-    const is_on_trade_route = location.pathname === routes.index || location.pathname.startsWith('/contract');
+    const is_on_trade_route = location.pathname === routes.trade || location.pathname.startsWith('/contract');
     if (!is_on_trade_route || !portal_target) return null;
 
     return ReactDOM.createPortal(

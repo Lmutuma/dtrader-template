@@ -1,6 +1,7 @@
 export const routes = {
     // Essential routes
     index: '/',
+    trade: '/trade',
     callback_page: '/callback',
     error404: '/404',
     endpoint: '/endpoint',

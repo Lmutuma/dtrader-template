@@ -21,7 +21,7 @@ const AutoTrader = () => {
             <div className='auto-trader__back'>
                 <Button
                     icon={<StandaloneChevronLeftRegularIcon />}
-                    onClick={() => history.push(routes.index)}
+                    onClick={() => history.push(routes.trade)}
                     secondary
                     small
                     text={localize('Back to Trade')}

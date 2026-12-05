@@ -1,0 +1,449 @@
+/* ==========================================================================
+   EASYTRADING HUB PRO — DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    /* Blue palette — client requirement: all shades of blue */
+    --etb-blue-50: #eff6ff;
+    --etb-blue-100: #dbeafe;
+    --etb-blue-200: #bfdbfe;
+    --etb-blue-300: #93c5fd;
+    --etb-blue-400: #60a5fa;
+    --etb-blue-500: #3b82f6;
+    --etb-blue-600: #2563eb;
+    --etb-blue-700: #1d4ed8;
+    --etb-blue-800: #1e40af;
+    --etb-blue-900: #1e3a8a;
+    --etb-blue-950: #0f172a;
+
+    /* Surface shades (dark mode) */
+    --etb-bg: #0a0f1e;
+    --etb-surface-1: #0f172a;
+    --etb-surface-2: #141f3a;
+    --etb-surface-3: #1a2847;
+    --etb-hairline: rgba(255, 255, 255, 0.08);
+    --etb-hairline-strong: rgba(255, 255, 255, 0.15);
+
+    /* Text */
+    --etb-text-primary: #ffffff;
+    --etb-text-secondary: rgba(255, 255, 255, 0.65);
+    --etb-text-muted: rgba(255, 255, 255, 0.4);
+
+    /* Semantic */
+    --etb-success: #10b981;
+    --etb-danger: #ef4444;
+    --etb-warning: #f59e0b;
+
+    /* Spacing scale */
+    --etb-space-1: 4px;
+    --etb-space-2: 8px;
+    --etb-space-3: 12px;
+    --etb-space-4: 16px;
+    --etb-space-5: 24px;
+    --etb-space-6: 32px;
+    --etb-space-7: 48px;
+    --etb-space-8: 64px;
+    --etb-space-9: 96px;
+
+    /* Radii */
+    --etb-radius-sm: 6px;
+    --etb-radius-md: 10px;
+    --etb-radius-lg: 16px;
+    --etb-radius-xl: 24px;
+
+    /* Typography */
+    --etb-font-sans: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
+    --etb-font-mono: 'JetBrains Mono', 'SF Mono', consolas, monospace;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.etb-display {
+    font-family: var(--etb-font-sans);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--etb-text-primary);
+}
+
+.etb-h1 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--etb-text-primary);
+}
+
+.etb-h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--etb-text-primary);
+}
+
+.etb-h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--etb-text-primary);
+}
+
+.etb-body {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--etb-text-secondary);
+}
+
+.etb-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--etb-blue-400);
+}
+
+.etb-number {
+    font-family: var(--etb-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.etb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--etb-space-2);
+    padding: 14px 28px;
+    font-family: var(--etb-font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--etb-radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    text-decoration: none;
+
+    &--primary {
+        background: linear-gradient(135deg, var(--etb-blue-600) 0%, var(--etb-blue-700) 100%);
+        color: #ffffff;
+        box-shadow:
+            0 4px 20px rgba(37, 99, 235, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+        &:hover {
+            background: linear-gradient(135deg, var(--etb-blue-500) 0%, var(--etb-blue-600) 100%);
+            box-shadow:
+                0 8px 32px rgba(59, 130, 246, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+    }
+
+    &--secondary {
+        background: var(--etb-surface-2);
+        color: var(--etb-text-primary);
+        border-color: var(--etb-hairline);
+
+        &:hover {
+            background: var(--etb-surface-3);
+            border-color: var(--etb-blue-500);
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: var(--etb-text-secondary);
+
+        &:hover {
+            color: var(--etb-text-primary);
+            background: var(--etb-hairline);
+        }
+    }
+
+    &--large {
+        padding: 16px 36px;
+        font-size: 1rem;
+    }
+}
+
+/* ==========================================================================
+   GLASS CARD
+   ========================================================================== */
+.etb-glass {
+    background: rgba(20, 31, 58, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--etb-hairline);
+    border-radius: var(--etb-radius-lg);
+    position: relative;
+    overflow: hidden;
+
+    &:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(59, 130, 246, 0.2) 100%);
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+}
+
+/* ==========================================================================
+   PILLS / CHIPS
+   ========================================================================== */
+.etb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--etb-space-2);
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 999px;
+    background: var(--etb-hairline);
+    color: var(--etb-text-secondary);
+
+    &--live {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--etb-success);
+        font-weight: 600;
+    }
+
+    &--blue {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--etb-blue-400);
+    }
+}
+
+.etb-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--etb-success);
+    animation: etb-pulse 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   DATA CHIP (for prices, deltas)
+   ========================================================================== */
+.etb-data-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--etb-space-1);
+    padding: 4px 10px;
+    border-radius: var(--etb-radius-sm);
+    font-family: var(--etb-font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    &--up {
+        background: rgba(16, 185, 129, 0.12);
+        color: var(--etb-success);
+    }
+
+    &--down {
+        background: rgba(239, 68, 68, 0.12);
+        color: var(--etb-danger);
+    }
+}
+
+/* ==========================================================================
+   BENTO GRID
+   ========================================================================== */
+.etb-bento {
+    display: grid;
+    gap: var(--etb-space-4);
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+        'hero hero hero hero'
+        'ai ai auto live'
+        'ai ai forex risk';
+
+    @media (max-width: 900px) {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            'hero hero'
+            'ai ai'
+            'auto live'
+            'forex risk';
+    }
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'hero'
+            'ai'
+            'auto'
+            'live'
+            'forex'
+            'risk';
+    }
+}
+
+.etb-bento__hero {
+    grid-area: hero;
+}
+.etb-bento__ai {
+    grid-area: ai;
+}
+.etb-bento__auto {
+    grid-area: auto;
+}
+.etb-bento__live {
+    grid-area: live;
+}
+.etb-bento__forex {
+    grid-area: forex;
+}
+.etb-bento__risk {
+    grid-area: risk;
+}
+
+.etb-bento__cell {
+    background: var(--etb-surface-1);
+    border: 1px solid var(--etb-hairline);
+    border-radius: var(--etb-radius-lg);
+    padding: var(--etb-space-6);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        border-color: rgba(59, 130, 246, 0.3);
+        transform: translateY(-2px);
+    }
+
+    &:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    &:hover:after {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   AMBIENT GLOWS
+   ========================================================================== */
+.etb-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+
+    &--blue {
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 70%);
+    }
+
+    &--cyan {
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, transparent 70%);
+    }
+
+    &--deep {
+        background: radial-gradient(circle, rgba(29, 78, 216, 0.3) 0%, transparent 70%);
+    }
+}
+
+/* ==========================================================================
+   NOISE TEXTURE
+   ========================================================================== */
+.etb-noise {
+    position: relative;
+
+    &:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        mix-blend-mode: overlay;
+        z-index: 1;
+    }
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes etb-pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes etb-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes etb-float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes etb-glow-pulse {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes etb-slide-in {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.etb-animate-fade-up {
+    animation: etb-fade-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+}
+
+.etb-animate-float {
+    animation: etb-float 6s ease-in-out infinite;
+}

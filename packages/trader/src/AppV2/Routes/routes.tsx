@@ -18,10 +18,10 @@ type TRouteConfigExtended = Omit<TRouteConfig, 'routes'> & {
 
 const traderRoutes: TRouteConfigExtended[] = [
     {
-        path: routes.index,
+        path: routes.trade,
         component: Trade,
         exact: true,
-        default: false,
+        default: true,
     },
     {
         path: routes.trader_positions,

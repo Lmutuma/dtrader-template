@@ -16,11 +16,11 @@ const LandscapeBlocker = observer(() => {
     const location = useLocation();
     const pathname = location?.pathname;
     const is_hidden_landscape_blocker = isDisabledLandscapeBlockerRoute(pathname);
-    const should_show_dtrader_tablet_view = pathname === routes.index && isTabletOs;
+    const should_show_dtrader_tablet_view = pathname === routes.trade && isTabletOs;
     const show_blocker_on_mobile_landscape_view =
         !isMobile &&
         isMobileOs() &&
-        (pathname.startsWith(routes.index) || pathname.startsWith(routes.reports) || pathname.startsWith('/contract'));
+        (pathname.startsWith(routes.trade) || pathname.startsWith(routes.reports) || pathname.startsWith('/contract'));
 
     if (!show_blocker_on_mobile_landscape_view && (is_hidden_landscape_blocker || should_show_dtrader_tablet_view))
         return null;

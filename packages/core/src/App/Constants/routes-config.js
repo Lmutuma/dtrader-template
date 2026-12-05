@@ -15,6 +15,8 @@ import Endpoint from 'Modules/Endpoint';
 // Error Routes
 const Page404 = React.lazy(() => import(/* webpackChunkName: "404" */ 'Modules/Page404'));
 
+const Landing = React.lazy(() => import(/* webpackChunkName: "landing" */ 'Modules/Landing'));
+
 const MenuPage = React.lazy(() => import(/* webpackChunkName: "menu" */ 'Modules/Menu'));
 
 const AIAnalysis = React.lazy(() => import(/* webpackChunkName: "ai-analysis" */ 'Modules/AIAnalysis'));
@@ -86,9 +88,15 @@ const getModules = () => {
             protected: false,
         },
         {
-            path: routes.index,
+            path: routes.trade,
             component: Trader,
-            getTitle: () => localize('Trader'),
+            getTitle: () => localize('Trade'),
+            protected: false,
+        },
+        {
+            path: routes.index,
+            component: Landing,
+            getTitle: () => localize('Home'),
             protected: false,
         },
         {
