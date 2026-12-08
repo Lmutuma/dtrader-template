@@ -73,8 +73,8 @@ const getSharedQueryClientContext = (): QueryClient => {
 };
 
 const getPublicWSUrl = () => {
-    const base = 'wss://ws.derivws.com/websockets/v3?app_id=34kgWRP3sXGrJ4OwcCStk';
-    return base;
+    const base = 'https://api.derivws.com';
+    return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public`;
 };
 
 /**
