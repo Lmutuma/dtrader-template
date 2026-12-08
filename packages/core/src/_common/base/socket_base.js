@@ -431,6 +431,7 @@ const BinarySocketBase = (() => {
     return {
         init,
         openNewConnection,
+        isReady,
         forgetStream,
         wait,
         availability,

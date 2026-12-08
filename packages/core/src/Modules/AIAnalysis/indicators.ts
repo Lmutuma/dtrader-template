@@ -117,7 +117,7 @@ export const analyze = (prices: number[]): TAnalysis | null => {
     const slow = sma(prices, SLOW_PERIOD);
     const volatility = stddev_pct(prices.slice(-SLOW_PERIOD));
 
-    const threshold_pct = Math.max(0.02, volatility * 0.3);
+    const threshold_pct = Math.max(0.003, volatility * 0.1);
     const signal = derive_signal(fast, slow, threshold_pct);
     const confidence = derive_confidence(fast, slow, volatility);
 
