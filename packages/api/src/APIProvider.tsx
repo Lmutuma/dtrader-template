@@ -104,7 +104,7 @@ const getWebsocketInstance = (wss_url: string, onWSClose: () => void) => {
 
         // --- KEEP-ALIVE PING START ---
         const keepAliveInterval = setInterval(() => {
-            const ws = window.WSConnections[wss_url];
+            const ws = window.WSConnections?.[wss_url];
             if (ws && ws.readyState === WebSocket.OPEN) {
                 ws.send(JSON.stringify({ ping: 1 }));
             } else {
