@@ -89,7 +89,7 @@ const getWebSocketURL = (ws_url?: string) => ws_url ?? getPublicWSUrl();
  * @param {string} wss_url - The WebSocket URL.
  * @returns {WebSocket} The WebSocket instance associated with the provided URL.
  */
-const getWebsocketInstance = (wss_url: string, onWSClose: () => void) => {
+const getWebsocketInstance = async (wss_url: string, onWSClose: () => void) => {
     if (!window.WSConnections) {
         window.WSConnections = {};
     }
@@ -100,7 +100,12 @@ const getWebsocketInstance = (wss_url: string, onWSClose: () => void) => {
         !(existingWebsocketInstance instanceof WebSocket) ||
         [2, 3].includes(existingWebsocketInstance.readyState)
     ) {
-        window.WSConnections[wss_url] = new WebSocket(wss_url);
+        const ws = new WebSocket(wss_url);
+        window.WSConnections[wss_url] = ws;
+        await new Promise<void>((resolve, reject) => {
+            ws.onopen = () => resolve();
+            ws.onerror = err => reject(err);
+        });
 
         // --- KEEP-ALIVE PING START ---
         const keepAliveInterval = setInterval(() => {
@@ -135,13 +140,13 @@ export const getActiveWebsocket = () => {
  * without causing race conditions with derivatives-trader core stores.
  * @returns {DerivAPIBasic} The initialized DerivAPI instance.
  */
-const initializeDerivAPI = (onWSClose: () => void, ws_url?: string): DerivAPIBasic => {
+const initializeDerivAPI = async (onWSClose: () => void, ws_url?: string): Promise<DerivAPIBasic> => {
     if (!window.DerivAPI) {
         window.DerivAPI = {};
     }
 
     const wss_url = getWebSocketURL(ws_url);
-    const websocketConnection = getWebsocketInstance(wss_url, onWSClose);
+    const websocketConnection = await getWebsocketInstance(wss_url, onWSClose);
 
     if (!window.DerivAPI?.[wss_url] || window.DerivAPI?.[wss_url].isConnectionClosed()) {
         window.DerivAPI[wss_url] = new DerivAPIBasic({ connection: websocketConnection });
@@ -175,7 +180,7 @@ const APIProvider = ({ children, standalone = false, ws_url }: PropsWithChildren
     const WS = useWS();
     const [reconnect, setReconnect] = useState(false);
     const [environment, setEnvironment] = useState(getEnvironment());
-    const standaloneDerivAPI = useRef(standalone ? initializeDerivAPI(() => setReconnect(true), ws_url) : null);
+    const standaloneDerivAPI = useRef<DerivAPIBasic | null>(null);
     const subscriptions = useRef<Record<string, DerivAPIBasic['subscribe']>>();
 
     const send: TSendFunction = (name, payload) => {
@@ -242,9 +247,11 @@ const APIProvider = ({ children, standalone = false, ws_url }: PropsWithChildren
     useEffect(() => {
         let reconnectTimerId: NodeJS.Timeout;
         if (standalone || reconnect) {
-            standaloneDerivAPI.current = initializeDerivAPI(() => {
+            initializeDerivAPI(() => {
                 reconnectTimerId = setTimeout(() => setReconnect(true), 500);
-            }, ws_url);
+            }, ws_url).then(api => {
+                standaloneDerivAPI.current = api;
+            });
             setReconnect(false);
         }
 
