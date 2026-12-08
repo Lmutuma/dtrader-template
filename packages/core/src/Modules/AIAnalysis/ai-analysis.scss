@@ -43,21 +43,6 @@
     }
 
     /* FAINT CHART PATTERN — like TraderScheme's blurred chart */
-    &:after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 600px;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 400' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'%3E%3Cpath d='M 0 300 L 60 280 L 120 310 L 180 260 L 240 290 L 300 240 L 360 270 L 420 210 L 480 250 L 540 180 L 600 220 L 660 150 L 720 200 L 780 140 L 840 190 L 900 120 L 960 170 L 1020 110 L 1080 150 L 1140 90 L 1200 130' stroke='%233b82f6' stroke-width='1.5' fill='none' opacity='0.15'/%3E%3C/svg%3E");
-        background-size: 100% 100%;
-        background-repeat: no-repeat;
-        pointer-events: none;
-        z-index: 0;
-        mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 70%);
-        -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 70%);
-    }
 
     .etb-number {
         font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
@@ -106,6 +91,39 @@
     flex: 1;
     display: flex;
     justify-content: flex-start;
+    gap: 12px;
+}
+
+.etb-ai__back-btn {
+    font-size: 0.9rem !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+
+    svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+}
+
+.etb-ai__auto-trader-btn {
+    font-size: 0.9rem !important;
+    padding: 10px 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    background: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(34, 211, 238, 0.35) !important;
+    transition: all 0.2s !important;
+
+    svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    &:hover {
+        box-shadow: 0 6px 28px rgba(34, 211, 238, 0.5) !important;
+        transform: translateY(-1px) !important;
+    }
 }
 
 .etb-ai__hero-center {
@@ -183,7 +201,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 28px;
     padding: 40px 48px 32px;
-    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
 
     @media (max-width: 900px) {
@@ -227,7 +245,7 @@
 @keyframes etb-signal-glow {
     0% {
         transform: scale(1);
-        opacity: 0.5;
+        opacity: 0.7;
     }
     100% {
         transform: scale(1.1);
@@ -449,7 +467,7 @@
    ========================================================================== */
 .etb-ai__history {
     padding: 0 48px 32px;
-    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
 
     @media (max-width: 768px) {
@@ -571,7 +589,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 28px;
     padding: 0 48px 40px;
-    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
 
     @media (max-width: 768px) {
@@ -761,7 +779,7 @@
    DISCLAIMER
    ========================================================================== */
 .etb-ai__disclaimer {
-    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
     padding: 24px 48px 0;
     font-size: 0.8rem;
@@ -815,7 +833,7 @@
         transform: scale(1);
     }
     50% {
-        opacity: 0.5;
+        opacity: 0.7;
         transform: scale(1.3);
     }
 }
@@ -872,7 +890,7 @@
    MARKET ACTIVITY SECTION
    ========================================================================== */
 .etb-ai__market {
-    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 48px 40px;
 
@@ -1001,7 +1019,7 @@
    HOW IT WORKS SECTION
    ========================================================================== */
 .etb-ai__how {
-    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 48px 40px;
 
@@ -1058,3 +1076,70 @@
     color: var(--etb-text-secondary);
     line-height: 1.6;
 }
+
+/* ==========================================================================
+   FOOTER BAR
+   ========================================================================== */
+.etb-ai__footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 48px;
+    background: rgba(8, 13, 26, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(59, 130, 246, 0.15);
+    font-size: 0.75rem;
+    color: var(--etb-text-muted);
+    z-index: 5;
+}
+
+.etb-ai__footer-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.etb-ai__footer-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.etb-ai__footer-dot {
+    width: 6px;
+    height: 6px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: etb-pulse 2s ease-in-out infinite;
+}
+
+.etb-ai__footer-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ==========================================================================
+   CIRCUIT BOARD BACKGROUND (rotated 90°, low opacity)
+   ========================================================================== */
+.etb-ai:after {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background-image: url('./assets/circuit-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(0.3px);
+}
+
+/* Ensure content sits above the background */

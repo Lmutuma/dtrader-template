@@ -3,7 +3,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { observer } from 'mobx-react-lite';
 
 import { Button } from '@deriv/components';
-import { StandaloneChevronLeftRegularIcon } from '@deriv/quill-icons';
+import { StandaloneChevronLeftRegularIcon, StandaloneChevronRightRegularIcon } from '@deriv/quill-icons';
 import { routes } from '@deriv/shared';
 import { localize } from '@deriv-com/translations';
 
@@ -191,11 +191,18 @@ const AIAnalysis = observer(() => {
             <div className='etb-ai__hero-bar'>
                 <div className='etb-ai__hero-left'>
                     <Button
+                        className='etb-ai__back-btn'
                         icon={<StandaloneChevronLeftRegularIcon />}
                         onClick={() => history.push(routes.trade)}
                         secondary
-                        small
                         text={localize('Back to Trade')}
+                    />
+                    <Button
+                        className='etb-ai__auto-trader-btn'
+                        icon={<StandaloneChevronRightRegularIcon />}
+                        onClick={() => history.push(routes.auto_trader)}
+                        primary
+                        text={localize('Auto-Trader')}
                     />
                 </div>
                 <div className='etb-ai__hero-center'>
