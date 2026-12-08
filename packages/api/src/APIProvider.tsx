@@ -73,8 +73,8 @@ const getSharedQueryClientContext = (): QueryClient => {
 };
 
 const getPublicWSUrl = () => {
-    const base = getApiV4BaseUrl(); // e.g. "https://api.derivws.com"
-    return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public`;
+    const base = 'https://ws.derivws.com';
+    return `${base.replace(/^https?:\/\//, 'wss://')}/websockets/v3?app_id=34kgWRP3sXGrJ4OwcCStk`;
 };
 
 /**
@@ -110,7 +110,7 @@ const getWebsocketInstance = (wss_url: string, onWSClose: () => void) => {
             } else {
                 clearInterval(keepAliveInterval);
             }
-        }, 45000);
+        }, 20000);
         // --- KEEP-ALIVE PING END ---
         window.WSConnections[wss_url].addEventListener('close', () => {
             if (typeof onWSClose === 'function') onWSClose();
