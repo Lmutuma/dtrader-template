@@ -246,10 +246,7 @@ const AIAnalysis = observer(() => {
 
                     <div className='etb-ai__risk-block'>
                         <span className='etb-ai__risk-label'>RISK</span>
-                        <span
-                            className='etb-ai__risk-value'
-                            style={{ color: risk_color, borderColor: risk_color }}
-                        >
+                        <span className='etb-ai__risk-value' style={{ color: risk_color, borderColor: risk_color }}>
                             {analysis.risk}
                         </span>
                     </div>
@@ -274,8 +271,8 @@ const AIAnalysis = observer(() => {
                                     analysis.trend === 'Bullish'
                                         ? '#10b981'
                                         : analysis.trend === 'Bearish'
-                                        ? '#ef4444'
-                                        : '#94a3b8',
+                                          ? '#ef4444'
+                                          : '#94a3b8',
                             }}
                         >
                             {analysis.trend}
@@ -360,22 +357,22 @@ const AIAnalysis = observer(() => {
                                         performance.win_rate >= 60
                                             ? '#10b981'
                                             : performance.win_rate >= 40
-                                            ? '#f59e0b'
-                                            : performance.total === 0
-                                            ? '#94a3b8'
-                                            : '#ef4444',
+                                              ? '#f59e0b'
+                                              : performance.total === 0
+                                                ? '#94a3b8'
+                                                : '#ef4444',
                                 }}
                             >
                                 {performance.total === 0 ? '—' : `${performance.win_rate}%`}
                             </div>
                             <div className='etb-ai__performance-caption'>
-                                {performance.total === 0 ? 'no data yet' : `${performance.wins}/${performance.total} correct`}
+                                {performance.total === 0
+                                    ? 'no data yet'
+                                    : `${performance.wins}/${performance.total} correct`}
                             </div>
                         </div>
                         <div className='etb-ai__performance-stat'>
-                            <div className='etb-ai__performance-value etb-number'>
-                                {performance.best_streak || '—'}
-                            </div>
+                            <div className='etb-ai__performance-value etb-number'>{performance.best_streak || '—'}</div>
                             <div className='etb-ai__performance-caption'>best streak</div>
                         </div>
                     </div>
@@ -388,8 +385,8 @@ const AIAnalysis = observer(() => {
                                     performance.current_streak_signal === 'BUY'
                                         ? '#10b981'
                                         : performance.current_streak_signal === 'SELL'
-                                        ? '#ef4444'
-                                        : '#f59e0b',
+                                          ? '#ef4444'
+                                          : '#f59e0b',
                             }}
                         >
                             {performance.current_streak} {performance.current_streak_signal}
@@ -446,10 +443,7 @@ const AIAnalysis = observer(() => {
                         </div>
                         <div className='etb-ai__trade-preview-row'>
                             <span>Potential profit</span>
-                            <span
-                                className='etb-ai__trade-preview-value etb-number'
-                                style={{ color: '#10b981' }}
-                            >
+                            <span className='etb-ai__trade-preview-value etb-number' style={{ color: '#10b981' }}>
                                 +${potential_profit}
                             </span>
                         </div>
@@ -463,7 +457,114 @@ const AIAnalysis = observer(() => {
                         onClick={() => history.push(`${routes.trade}?signal=${analysis.signal}`)}
                     />
                 </div>
+            </div>
 
+            {/* MARKET ACTIVITY */}
+            <div className='etb-ai__market'>
+                <div className='etb-ai__section-header'>
+                    <div className='etb-ai__section-label'>MARKET ACTIVITY</div>
+                    <div className='etb-ai__section-subtitle'>Last 60 seconds</div>
+                </div>
+                <div className='etb-ai__market-grid'>
+                    <div className='etb-ai__market-stat'>
+                        <div className='etb-ai__market-stat-value etb-number'>{tick_count}</div>
+                        <div className='etb-ai__market-stat-label'>Ticks received</div>
+                    </div>
+                    <div className='etb-ai__market-stat'>
+                        <div className='etb-ai__market-stat-value etb-number'>
+                            {prices.length > 1
+                                ? `${Math.max(
+                                      ...prices.map((p, i) =>
+                                          i === 0 ? 0 : Math.abs(((p - prices[i - 1]) / prices[i - 1]) * 100)
+                                      )
+                                  ).toFixed(3)}%`
+                                : '—'}
+                        </div>
+                        <div className='etb-ai__market-stat-label'>Largest move</div>
+                    </div>
+                    <div className='etb-ai__market-stat'>
+                        <div
+                            className='etb-ai__market-stat-value'
+                            style={{
+                                color:
+                                    analysis.volatility === 'High'
+                                        ? '#ef4444'
+                                        : analysis.volatility === 'Moderate'
+                                          ? '#f59e0b'
+                                          : '#10b981',
+                            }}
+                        >
+                            {analysis.volatility}
+                        </div>
+                        <div className='etb-ai__market-stat-label'>Volatility</div>
+                    </div>
+                    <div className='etb-ai__market-stat'>
+                        <div
+                            className='etb-ai__market-stat-value etb-number'
+                            style={{ color: spread >= 0 ? '#10b981' : '#ef4444' }}
+                        >
+                            {spread >= 0 ? '+' : ''}
+                            {spread.toFixed(3)}%
+                        </div>
+                        <div className='etb-ai__market-stat-label'>SMA spread</div>
+                    </div>
+                </div>
+
+                <div className='etb-ai__moves-list'>
+                    <div className='etb-ai__moves-header'>RECENT MOVES</div>
+                    {signal_history.length === 0 ? (
+                        <div className='etb-ai__moves-empty'>No significant moves detected yet</div>
+                    ) : (
+                        signal_history
+                            .slice(-5)
+                            .reverse()
+                            .map((item, i) => (
+                                <div key={i} className='etb-ai__moves-row'>
+                                    <div className='etb-ai__moves-time etb-number'>
+                                        {new Date(item.entry_time).toLocaleTimeString('en-GB', { hour12: false })}
+                                    </div>
+                                    <div className='etb-ai__moves-price etb-number'>${item.entry_price.toFixed(2)}</div>
+                                    <div
+                                        className={`etb-ai__moves-signal etb-ai__moves-signal--${item.signal.toLowerCase()}`}
+                                    >
+                                        {item.signal}
+                                    </div>
+                                </div>
+                            ))
+                    )}
+                </div>
+            </div>
+
+            {/* HOW IT WORKS */}
+            <div className='etb-ai__how'>
+                <div className='etb-ai__section-header'>
+                    <div className='etb-ai__section-label'>HOW AI ANALYSIS WORKS</div>
+                    <div className='etb-ai__section-subtitle'>3 simple steps</div>
+                </div>
+                <div className='etb-ai__how-grid'>
+                    <div className='etb-ai__how-step'>
+                        <div className='etb-ai__how-num'>01</div>
+                        <div className='etb-ai__how-title'>Live Ticks</div>
+                        <div className='etb-ai__how-desc'>
+                            We subscribe to Deriv&apos;s real-time tick stream for your chosen symbol.
+                        </div>
+                    </div>
+                    <div className='etb-ai__how-step'>
+                        <div className='etb-ai__how-num'>02</div>
+                        <div className='etb-ai__how-title'>Indicators</div>
+                        <div className='etb-ai__how-desc'>
+                            Two moving averages (5-tick &amp; 20-tick) and volatility are computed on every update.
+                        </div>
+                    </div>
+                    <div className='etb-ai__how-step'>
+                        <div className='etb-ai__how-num'>03</div>
+                        <div className='etb-ai__how-title'>Signal</div>
+                        <div className='etb-ai__how-desc'>
+                            A BUY, SELL, or NEUTRAL signal is derived from the SMA crossover, with confidence &amp;
+                            risk.
+                        </div>
+                    </div>
+                </div>
             </div>
 
             {/* DISCLAIMER */}
