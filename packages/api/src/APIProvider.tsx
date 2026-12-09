@@ -2,6 +2,7 @@ import React, { createContext, PropsWithChildren, useCallback, useContext, useEf
 
 // @ts-expect-error `@deriv/deriv-api` is not in TypeScript, Hence we ignore the TS error.
 import DerivAPIBasic from '@deriv/deriv-api/dist/DerivAPIBasic';
+import { createRawWSShim } from './RawWSShim';
 import { getApiV4BaseUrl, getAccountType, useWS } from '@deriv/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -146,10 +147,10 @@ const initializeDerivAPI = async (onWSClose: () => void, ws_url?: string): Promi
     }
 
     const wss_url = getWebSocketURL(ws_url);
-    const websocketConnection = await getWebsocketInstance(wss_url, onWSClose);
+    const _websocketConnection = await getWebsocketInstance(wss_url, onWSClose);
 
     if (!window.DerivAPI?.[wss_url] || window.DerivAPI?.[wss_url].isConnectionClosed()) {
-        window.DerivAPI[wss_url] = new DerivAPIBasic({ connection: websocketConnection });
+        window.DerivAPI[wss_url] = createRawWSShim(wss_url);
     }
 
     return window.DerivAPI?.[wss_url];
