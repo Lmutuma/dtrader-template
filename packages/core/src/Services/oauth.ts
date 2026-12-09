@@ -1,23 +1,48 @@
-export const generateOAuthURL = (): string => {
-    const params = new URLSearchParams({
-        response_type: 'code',
-        client_id: '34kgWRP3sX6rJ4OwcCStk',
-        redirect_uri: 'https://localhost:8443/',
-        scope: 'trade',
-        state: 'test123',
-        code_challenge: 'testchallenge123',
-        code_challenge_method: 'S256',
-    });
-    return `https://auth.deriv.com/oauth2/auth?${params.toString()}`;
+const CLIENT_ID = '34RgNfDP3WGrjAGkwC5tk';
+const AUTH_ENDPOINT = 'https://auth.deriv.com/oauth2/auth';
+const TOKEN_ENDPOINT = 'https://auth.deriv.com/oauth2/token';
+const AUTH_INFO_KEY = 'auth_info';
+const PKCE_VERIFIER_KEY = 'oauth_code_verifier';
+
+const getRedirectUri = (): string => `${window.location.origin}/`;
+
+// Generate a cryptographically random PKCE verifier
+const generateVerifier = (): string => {
+    const array = new Uint8Array(32);
+    crypto.getRandomValues(array);
+    return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 };
 
-const TOKEN_ENDPOINT = 'https://auth.deriv.com/oauth2/token';
-const CLIENT_ID = '34kgWRP3sX6rJ4OwcCStk';
-const REDIRECT_URI = 'https://localhost:8443/';
-const AUTH_INFO_KEY = 'auth_info';
+// SHA-256 hash of the verifier, base64url-encoded
+const sha256Base64Url = async (input: string): Promise<string> => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(input);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    const bytes = new Uint8Array(hash);
+    let binary = '';
+    bytes.forEach(b => (binary += String.fromCharCode(b)));
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+
+export const generateOAuthURL = async (): Promise<string> => {
+    const verifier = generateVerifier();
+    sessionStorage.setItem(PKCE_VERIFIER_KEY, verifier);
+    const challenge = await sha256Base64Url(verifier);
+
+    const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: CLIENT_ID,
+        redirect_uri: getRedirectUri(),
+        scope: 'trade account_manage',
+        state: crypto.randomUUID(),
+        code_challenge: challenge,
+        code_challenge_method: 'S256',
+    });
+    return `${AUTH_ENDPOINT}?${params.toString()}`;
+};
 
 export const exchangeCodeForToken = async (code: string): Promise<{ access_token: string; expires_in: number }> => {
-    const verifier = sessionStorage.getItem('oauth_code_verifier');
+    const verifier = sessionStorage.getItem(PKCE_VERIFIER_KEY);
     if (!verifier) {
         throw new Error('PKCE verifier not found — restart login flow');
     }
@@ -28,7 +53,7 @@ export const exchangeCodeForToken = async (code: string): Promise<{ access_token
         body: new URLSearchParams({
             grant_type: 'authorization_code',
             code,
-            redirect_uri: REDIRECT_URI,
+            redirect_uri: getRedirectUri(),
             client_id: CLIENT_ID,
             code_verifier: verifier,
         }),
@@ -44,7 +69,6 @@ export const exchangeCodeForToken = async (code: string): Promise<{ access_token
         throw new Error('Token exchange succeeded but no access_token in response');
     }
 
-    // Store the token so getStoredToken() and fetchAccounts/fetchOTP can use it
     sessionStorage.setItem(
         AUTH_INFO_KEY,
         JSON.stringify({
@@ -52,7 +76,7 @@ export const exchangeCodeForToken = async (code: string): Promise<{ access_token
             expires_at: data.expires_in ? Date.now() + data.expires_in * 1000 : null,
         })
     );
-    sessionStorage.removeItem('oauth_code_verifier');
+    sessionStorage.removeItem(PKCE_VERIFIER_KEY);
 
     return data;
 };
@@ -73,6 +97,7 @@ export const getStoredToken = (): string | null => {
 
 export const clearTokens = (): void => {
     sessionStorage.removeItem(AUTH_INFO_KEY);
+    sessionStorage.removeItem(PKCE_VERIFIER_KEY);
 };
 
 export const refreshAccessToken = async () => {

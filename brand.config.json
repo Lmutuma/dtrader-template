@@ -31,7 +31,7 @@
         ],
         "oauth_redirect_uri_staging": "https://easytradinghub-tau.vercel.app/",
         "oauth_redirect_uri_production": "https://easytradinghub-tau.vercel.app/",
-        "oauth_app_id": "34kgWRP3sXGrJ4OwcCStk"
+        "oauth_app_id": "34RgNfDP3WGrjAGkwC5tk"
     },
     "derivws": {
         "staging": "https://api.derivws.com",
