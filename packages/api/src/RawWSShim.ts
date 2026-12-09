@@ -24,7 +24,12 @@ export const createRawWSShim = (url: string): any => {
         onMessage: (cb: (data: any) => void) => {
             ws.onmessage = e => {
                 try {
-                    cb(JSON.parse(e.data));
+                    const data = JSON.parse(e.data);
+                    // Swallow keep-alive responses - do not pass to consumer
+                    if (data.msg_type === 'time' || data.echo_req?.time) {
+                        return;
+                    }
+                    cb(data);
                 } catch {
                     /* ignore parse errors */
                 }
@@ -36,12 +41,12 @@ export const createRawWSShim = (url: string): any => {
         },
     };
 
-    // Keep-alive every 10s with valid Deriv API request
+    // Keep-alive every 25s (below 30s timeout)
     setInterval(() => {
         if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ time: 1 }));
         }
-    }, 10000);
+    }, 25000);
 
     return fakeAPI;
 };
