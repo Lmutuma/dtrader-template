@@ -5,6 +5,14 @@ import type { TAutoTraderConfig } from './auto-trader-settings';
 export type TAutoTraderStatus = 'idle' | 'running' | 'stopped';
 export type TTradeResult = 'win' | 'loss' | null;
 
+export type TRecentTrade = {
+    index: number;
+    result: 'win' | 'loss';
+    stake: number;
+    pnl: number;
+    time: string;
+};
+
 export type TAutoTraderState = {
     status: TAutoTraderStatus;
     config: TAutoTraderConfig;
@@ -15,6 +23,7 @@ export type TAutoTraderState = {
     daily_loss: number;
     last_trade_result: TTradeResult;
     stop_reason: string | null;
+    recent_trades: TRecentTrade[];
 };
 
 const DEFAULT_CONFIG: TAutoTraderConfig = {
@@ -43,6 +52,7 @@ export const useAutoTraderEngine = () => {
     const [daily_loss, set_daily_loss] = React.useState(0);
     const [last_trade_result, set_last_trade_result] = React.useState<TTradeResult>(null);
     const [stop_reason, set_stop_reason] = React.useState<string | null>(null);
+    const [recent_trades, set_recent_trades] = React.useState<TRecentTrade[]>([]);
 
     const running_ref = React.useRef(false);
 
@@ -57,6 +67,7 @@ export const useAutoTraderEngine = () => {
         set_daily_loss(0);
         set_last_trade_result(null);
         set_stop_reason(null);
+        set_recent_trades([]);
     };
 
     const stop_with_reason = (reason: string) => {
@@ -102,19 +113,34 @@ export const useAutoTraderEngine = () => {
             set_trades_executed(trades);
             set_last_trade_result(result);
 
+            const trade_pnl = result === 'win' ? config.stake * 0.9 : -config.stake;
+
             if (result === 'win') {
-                pnl += config.stake * 0.9;
+                pnl += trade_pnl;
                 set_session_pnl(pnl);
                 losses = 0;
                 set_consecutive_losses(0);
             } else {
-                pnl -= config.stake;
+                pnl += trade_pnl;
                 daily += config.stake;
                 losses += 1;
                 set_session_pnl(pnl);
                 set_daily_loss(daily);
                 set_consecutive_losses(losses);
             }
+            const current_index = trades;
+
+            const now = new Date();
+            set_recent_trades(prev => {
+                const new_trade = {
+                    index: current_index,
+                    result,
+                    stake: config.stake,
+                    pnl: trade_pnl,
+                    time: now.toLocaleTimeString('en-GB', { hour12: false }),
+                };
+                return [new_trade, ...prev].slice(0, 5);
+            });
         }
     };
 
@@ -132,6 +158,7 @@ export const useAutoTraderEngine = () => {
         daily_loss,
         last_trade_result,
         stop_reason,
+        recent_trades,
     };
 
     return { state, start, stop };

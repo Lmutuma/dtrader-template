@@ -1,8 +1,8 @@
-import React from 'react';
+// React import removed (new JSX transform)
 import { useHistory } from 'react-router-dom';
 
-import { Button, Text } from '@deriv/components';
-import { StandaloneChevronLeftRegularIcon } from '@deriv/quill-icons';
+import { Button } from '@deriv/components';
+import { StandaloneChevronLeftRegularIcon, StandaloneChartLineUpDownRegularIcon } from '@deriv/quill-icons';
 import { routes } from '@deriv/shared';
 import { localize } from '@deriv-com/translations';
 
@@ -10,71 +10,165 @@ import AutoTraderSettings from './auto-trader-settings';
 import AutoTraderStatus from './auto-trader-status';
 import { useAutoTraderEngine } from './auto-trader-engine';
 
+import './auto-trader.scss';
+
 const AutoTrader = () => {
     const history = useHistory();
     const { state, start, stop } = useAutoTraderEngine();
 
     const is_running = state.status === 'running';
+    const is_stopped = state.status === 'stopped';
 
     return (
-        <div className='auto-trader'>
-            <div className='auto-trader__back'>
-                <Button
-                    icon={<StandaloneChevronLeftRegularIcon />}
-                    onClick={() => history.push(routes.trade)}
-                    secondary
-                    small
-                    text={localize('Back to Trade')}
-                />
-            </div>
-
-            <div className='auto-trader__header'>
-                <div className='auto-trader__title-row'>
-                    <Text as='h1' weight='bold' size='m'>
-                        {localize('Auto-Trader')}
-                    </Text>
-                    <button
-                        className='auto-trader__cross-link'
+        <div className='etb-auto'>
+            {/* HERO BAR */}
+            <div className='etb-auto__hero-bar'>
+                <div className='etb-auto__hero-left'>
+                    <Button
+                        icon={<StandaloneChevronLeftRegularIcon />}
+                        onClick={() => history.push(routes.trade)}
+                        secondary
+                        text={localize('Back to Trade')}
+                    />
+                    <Button
+                        icon={<StandaloneChartLineUpDownRegularIcon />}
                         onClick={() => history.push(routes.ai_analysis)}
-                        type='button'
-                    >
-                        {localize('← AI Analysis')}
-                    </button>
+                        primary
+                        text={localize('AI Analysis')}
+                    />
                 </div>
-                <Text as='p' size='xs' className='auto-trader__subtitle'>
-                    {localize(
-                        'Configure and run automated trades. All limits are enforced — trading stops automatically when any limit is reached.'
-                    )}
-                </Text>
+                <div className='etb-auto__hero-center'>
+                    <div className='etb-auto__hero-label'>AUTO-TRADER</div>
+                    <div className={`etb-auto__status-pill etb-auto__status-pill--${state.status}`}>
+                        <span className='etb-auto__status-dot' />
+                        {state.status.toUpperCase()}
+                    </div>
+                </div>
+                <div className='etb-auto__hero-right'>
+                    <div className='etb-auto__live-pill'>
+                        <span className='etb-dot' /> SYSTEM
+                    </div>
+                </div>
             </div>
 
-            <div className='auto-trader__grid'>
-                <div className='auto-trader__card'>
-                    <Text as='h2' weight='bold' size='s' className='auto-trader__card-title'>
-                        {localize('Configuration')}
-                    </Text>
+            {/* MAIN GRID */}
+            <div className='etb-auto__grid'>
+                <div className='etb-auto__card'>
+                    <div className='etb-auto__card-header'>
+                        <div className='etb-auto__card-label'>CONFIGURATION</div>
+                        <div className='etb-auto__card-badge'>{is_running ? 'LOCKED' : 'EDITABLE'}</div>
+                    </div>
                     <AutoTraderSettings disabled={is_running} on_change={state.set_config} config={state.config} />
                 </div>
 
-                <div className='auto-trader__card'>
-                    <Text as='h2' weight='bold' size='s' className='auto-trader__card-title'>
-                        {localize('Status')}
-                    </Text>
+                <div className='etb-auto__card'>
+                    <div className='etb-auto__card-header'>
+                        <div className='etb-auto__card-label'>STATUS</div>
+                        <div className={`etb-auto__card-badge etb-auto__card-badge--${state.status}`}>
+                            {state.status.toUpperCase()}
+                        </div>
+                    </div>
                     <AutoTraderStatus state={state} />
                 </div>
             </div>
 
-            <div className='auto-trader__actions'>
+            {/* ACTION BUTTONS */}
+            <div className='etb-auto__actions'>
                 {is_running ? (
-                    <Button onClick={stop} primary large wide text={localize('STOP AUTO-TRADING')} />
+                    <Button
+                        className='etb-auto__action-btn etb-auto__action-btn--stop'
+                        onClick={stop}
+                        large
+                        text={localize('STOP AUTO-TRADING')}
+                    />
                 ) : (
-                    <Button onClick={start} primary large wide text={localize('START AUTO-TRADING')} />
+                    <Button
+                        className='etb-auto__action-btn etb-auto__action-btn--start'
+                        onClick={start}
+                        large
+                        text={localize('START AUTO-TRADING')}
+                    />
                 )}
-                {state.status === 'stopped' && state.stop_reason && (
-                    <Text as='p' size='xs' className='auto-trader__stop-reason'>
-                        {localize('Stopped:')} {state.stop_reason}
-                    </Text>
+                {is_stopped && state.stop_reason && (
+                    <div className='etb-auto__stop-reason'>
+                        <span className='etb-auto__stop-reason-label'>STOPPED:</span>
+                        {state.stop_reason}
+                    </div>
                 )}
+            </div>
+
+            {/* TRADE LOG */}
+            <div className='etb-auto__log'>
+                <div className='etb-auto__log-header'>
+                    <div className='etb-auto__log-label'>TRADE LOG</div>
+                    <div className='etb-auto__log-count'>{state.recent_trades.length} / 5 recent</div>
+                </div>
+                {state.recent_trades.length === 0 ? (
+                    <div className='etb-auto__log-empty'>No trades yet — click START AUTO-TRADING to begin</div>
+                ) : (
+                    <div className='etb-auto__log-list'>
+                        {state.recent_trades.map(trade => (
+                            <div key={trade.index} className='etb-auto__log-row'>
+                                <div className='etb-auto__log-index etb-number'>#{trade.index}</div>
+                                <div className='etb-auto__log-time etb-number'>{trade.time}</div>
+                                <div className='etb-auto__log-stake etb-number'>${trade.stake.toFixed(2)}</div>
+                                <div
+                                    className={`etb-auto__log-result ${
+                                        trade.result === 'win'
+                                            ? 'etb-auto__log-result--win'
+                                            : 'etb-auto__log-result--loss'
+                                    }`}
+                                >
+                                    {trade.result.toUpperCase()}
+                                </div>
+                                <div
+                                    className={`etb-auto__log-pnl etb-number ${
+                                        trade.pnl >= 0 ? 'etb-auto__log-pnl--win' : 'etb-auto__log-pnl--loss'
+                                    }`}
+                                >
+                                    {trade.pnl >= 0 ? '+' : ''}${trade.pnl.toFixed(2)}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+
+            {/* HOW IT WORKS */}
+            <div className='etb-auto__how'>
+                <div className='etb-auto__how-header'>
+                    <div className='etb-auto__how-label'>HOW AUTO-TRADER WORKS</div>
+                    <div className='etb-auto__how-subtitle'>Simulation mode</div>
+                </div>
+                <div className='etb-auto__how-grid'>
+                    <div className='etb-auto__how-step'>
+                        <div className='etb-auto__how-num'>01</div>
+                        <div className='etb-auto__how-title'>Configure</div>
+                        <div className='etb-auto__how-desc'>
+                            Set your stake, limits, and contract type. All limits are enforced automatically.
+                        </div>
+                    </div>
+                    <div className='etb-auto__how-step'>
+                        <div className='etb-auto__how-num'>02</div>
+                        <div className='etb-auto__how-title'>Execute</div>
+                        <div className='etb-auto__how-desc'>
+                            Trades are placed automatically. Each result is logged with win/loss and P&L.
+                        </div>
+                    </div>
+                    <div className='etb-auto__how-step'>
+                        <div className='etb-auto__how-num'>03</div>
+                        <div className='etb-auto__how-title'>Stop Safely</div>
+                        <div className='etb-auto__how-desc'>
+                            Trading stops when any limit is hit — max trades, consecutive losses, or daily loss.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* DISCLAIMER */}
+            <div className='etb-auto__disclaimer'>
+                Automated trading involves risk. This is a simulation mode — no real trades are placed until you log in
+                to a Deriv account. Always test strategies on a demo account first.
             </div>
         </div>
     );

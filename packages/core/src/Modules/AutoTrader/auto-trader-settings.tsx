@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Input, Text } from '@deriv/components';
+import { Input } from '@deriv/components';
 import { localize } from '@deriv-com/translations';
 
 export type TAutoTraderConfig = {
@@ -28,108 +28,97 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
     };
 
     return (
-        <div className='auto-trader-settings'>
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Stake (USD)')}
-                </Text>
-                <Input
-                    type='number'
-                    value={String(config.stake)}
-                    onChange={handle_numeric('stake')}
-                    disabled={disabled}
-                    min='0.35'
-                    step='0.01'
-                />
+        <div className='etb-auto-settings'>
+            <div className='etb-auto-settings__group'>
+                <div className='etb-auto-settings__group-label'>POSITION</div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Stake (USD)')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.stake)}
+                        onChange={handle_numeric('stake')}
+                        disabled={disabled}
+                        min='0.35'
+                        step='0.01'
+                    />
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Duration (ticks)')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.duration)}
+                        onChange={handle_numeric('duration')}
+                        disabled={disabled}
+                        min='1'
+                        step='1'
+                    />
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Contract Type')}</label>
+                    <select
+                        className='etb-auto-settings__select'
+                        value={config.contract_type}
+                        onChange={e => on_change({ contract_type: e.target.value })}
+                        disabled={disabled}
+                    >
+                        <option value='CALL'>{localize('Rise')}</option>
+                        <option value='PUT'>{localize('Fall')}</option>
+                        <option value='DIGITOVER'>{localize('Over')}</option>
+                        <option value='DIGITUNDER'>{localize('Under')}</option>
+                        <option value='DIGITEVEN'>{localize('Even')}</option>
+                        <option value='DIGITODD'>{localize('Odd')}</option>
+                    </select>
+                </div>
             </div>
 
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Maximum Trades')}
-                </Text>
-                <Input
-                    type='number'
-                    value={String(config.max_trades)}
-                    onChange={handle_numeric('max_trades')}
-                    disabled={disabled}
-                    min='1'
-                    step='1'
-                />
-            </div>
-
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Stop After Consecutive Losses')}
-                </Text>
-                <Input
-                    type='number'
-                    value={String(config.stop_after_loss)}
-                    onChange={handle_numeric('stop_after_loss')}
-                    disabled={disabled}
-                    min='1'
-                    step='1'
-                />
-            </div>
-
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Daily Loss Limit (USD)')}
-                </Text>
-                <Input
-                    type='number'
-                    value={String(config.daily_loss_limit)}
-                    onChange={handle_numeric('daily_loss_limit')}
-                    disabled={disabled}
-                    min='0'
-                    step='1'
-                />
-            </div>
-
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Take Profit (USD)')}
-                </Text>
-                <Input
-                    type='number'
-                    value={String(config.take_profit)}
-                    onChange={handle_numeric('take_profit')}
-                    disabled={disabled}
-                    min='0'
-                    step='1'
-                />
-            </div>
-
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Contract Type')}
-                </Text>
-                <select
-                    className='auto-trader-settings__select'
-                    value={config.contract_type}
-                    onChange={e => on_change({ contract_type: e.target.value })}
-                    disabled={disabled}
-                >
-                    <option value='CALL'>{localize('Rise')}</option>
-                    <option value='PUT'>{localize('Fall')}</option>
-                    <option value='DIGITOVER'>{localize('Over')}</option>
-                    <option value='DIGITUNDER'>{localize('Under')}</option>
-                    <option value='DIGITEVEN'>{localize('Even')}</option>
-                    <option value='DIGITODD'>{localize('Odd')}</option>
-                </select>
-            </div>
-
-            <div className='auto-trader-settings__field'>
-                <Text as='label' size='xs' className='auto-trader-settings__label'>
-                    {localize('Duration (ticks)')}
-                </Text>
-                <Input
-                    type='number'
-                    value={String(config.duration)}
-                    onChange={handle_numeric('duration')}
-                    disabled={disabled}
-                    min='1'
-                    step='1'
-                />
+            <div className='etb-auto-settings__group'>
+                <div className='etb-auto-settings__group-label'>LIMITS</div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Maximum Trades')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.max_trades)}
+                        onChange={handle_numeric('max_trades')}
+                        disabled={disabled}
+                        min='1'
+                        step='1'
+                    />
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>
+                        {localize('Stop After Consecutive Losses')}
+                    </label>
+                    <Input
+                        type='number'
+                        value={String(config.stop_after_loss)}
+                        onChange={handle_numeric('stop_after_loss')}
+                        disabled={disabled}
+                        min='1'
+                        step='1'
+                    />
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Daily Loss Limit (USD)')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.daily_loss_limit)}
+                        onChange={handle_numeric('daily_loss_limit')}
+                        disabled={disabled}
+                        min='0'
+                        step='1'
+                    />
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Take Profit (USD)')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.take_profit)}
+                        onChange={handle_numeric('take_profit')}
+                        disabled={disabled}
+                        min='0'
+                        step='1'
+                    />
+                </div>
             </div>
         </div>
     );
