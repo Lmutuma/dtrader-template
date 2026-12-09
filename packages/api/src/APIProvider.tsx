@@ -74,7 +74,7 @@ const getSharedQueryClientContext = (): QueryClient => {
 };
 
 const getPublicWSUrl = () => {
-    const base = 'https://api.derivws.com';
+    const base = getApiV4BaseUrl();
     return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public`;
 };
 
