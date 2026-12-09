@@ -111,11 +111,11 @@ const getWebsocketInstance = async (wss_url: string, onWSClose: () => void) => {
         const keepAliveInterval = setInterval(() => {
             const ws = window.WSConnections?.[wss_url];
             if (ws && ws.readyState === WebSocket.OPEN) {
-                ws.send(JSON.stringify({ ping: 1 }));
+                ws.send(JSON.stringify({ time: 1 }));
             } else {
                 clearInterval(keepAliveInterval);
             }
-        }, 20000);
+        }, 10000);
         // --- KEEP-ALIVE PING END ---
         window.WSConnections[wss_url].addEventListener('close', () => {
             if (typeof onWSClose === 'function') onWSClose();
