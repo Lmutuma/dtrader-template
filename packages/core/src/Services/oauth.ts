@@ -48,7 +48,7 @@ export const generateOAuthURL = async (): Promise<string> => {
 };
 
 export const exchangeCodeForToken = async (code: string): Promise<{ access_token: string; expires_in: number }> => {
-    const verifier = sessionStorage.getItem(PKCE_VERIFIER_KEY);
+    const verifier = localStorage.getItem(PKCE_VERIFIER_KEY);
     if (!verifier) {
         throw new Error('PKCE verifier not found — restart login flow');
     }
