@@ -1,4 +1,4 @@
-const CLIENT_ID = '34RgNfDP3WGrjAGkwC5tk';
+const CLIENT_ID = '35coHTlc93UhIn52kTIqP';
 const AUTH_ENDPOINT = 'https://auth.deriv.com/oauth2/auth';
 const TOKEN_ENDPOINT = 'https://auth.deriv.com/oauth2/token';
 const AUTH_INFO_KEY = 'auth_info';
