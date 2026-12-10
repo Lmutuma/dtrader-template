@@ -347,9 +347,8 @@ export default class ClientStore extends BaseStore {
                 BinarySocket.setWSUrl(ws_url);
                 BinarySocket.closeAndOpenNewConnection();
 
-                // Wait for balance response which serves as authorization.
-                // socket-general.js processes the balance response and calls authorizeAccount().
-                await BinarySocket.wait('balance');
+                // socket-general.js handles the balance response and calls
+                // authorizeAccount() — no need to block on wait().
             } catch (error) {
                 // eslint-disable-next-line no-console
                 console.error('[Auth] Account init failed:', error);
