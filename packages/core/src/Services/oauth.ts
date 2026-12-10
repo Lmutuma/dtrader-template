@@ -5,18 +5,14 @@ const AUTH_INFO_KEY = 'auth_info';
 const PKCE_VERIFIER_KEY = 'oauth_code_verifier';
 const CSRF_KEY = 'oauth_csrf_token';
 
-const getRedirectUri = (): string => {
-    return 'https://philtradinghub.com/';
-};
+const getRedirectUri = (): string => 'https://philtradinghub.com/';
 
-// Generate a cryptographically random PKCE verifier
 const generateVerifier = (): string => {
     const array = new Uint8Array(32);
     crypto.getRandomValues(array);
     return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 };
 
-// SHA-256 hash of the verifier, base64url-encoded
 const sha256Base64Url = async (input: string): Promise<string> => {
     const encoder = new TextEncoder();
     const data = encoder.encode(input);
