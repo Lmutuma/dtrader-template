@@ -4,7 +4,10 @@ const TOKEN_ENDPOINT = 'https://auth.deriv.com/oauth2/token';
 const AUTH_INFO_KEY = 'auth_info';
 const PKCE_VERIFIER_KEY = 'oauth_code_verifier';
 
-const getRedirectUri = (): string => `${window.location.origin}/`;
+const getRedirectUri = (): string => {
+    const origin = window.location.origin.replace('://www.', '://');
+    return `${origin}/`;
+};
 
 // Generate a cryptographically random PKCE verifier
 const generateVerifier = (): string => {
