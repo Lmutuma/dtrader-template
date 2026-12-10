@@ -3,10 +3,10 @@ const AUTH_ENDPOINT = 'https://auth.deriv.com/oauth2/auth';
 const TOKEN_ENDPOINT = 'https://auth.deriv.com/oauth2/token';
 const AUTH_INFO_KEY = 'auth_info';
 const PKCE_VERIFIER_KEY = 'oauth_code_verifier';
+const CSRF_KEY = 'oauth_csrf_token';
 
 const getRedirectUri = (): string => {
-    const origin = window.location.origin.replace('://www.', '://');
-    return `${origin}/`;
+    return 'https://philtradinghub.com/';
 };
 
 // Generate a cryptographically random PKCE verifier
@@ -33,7 +33,7 @@ export const generateOAuthURL = async (): Promise<string> => {
     const challenge = await sha256Base64Url(verifier);
 
     const state = crypto.randomUUID();
-    localStorage.setItem('oauth_csrf_token', state);
+    localStorage.setItem(CSRF_KEY, state);
 
     const params = new URLSearchParams({
         response_type: 'code',
@@ -83,6 +83,7 @@ export const exchangeCodeForToken = async (code: string): Promise<{ access_token
         })
     );
     localStorage.removeItem(PKCE_VERIFIER_KEY);
+    localStorage.removeItem(CSRF_KEY);
 
     return data;
 };
@@ -104,6 +105,7 @@ export const getStoredToken = (): string | null => {
 export const clearTokens = (): void => {
     localStorage.removeItem(AUTH_INFO_KEY);
     localStorage.removeItem(PKCE_VERIFIER_KEY);
+    localStorage.removeItem(CSRF_KEY);
 };
 
 export const refreshAccessToken = async () => {
