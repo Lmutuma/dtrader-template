@@ -26,15 +26,18 @@ const sha256Base64Url = async (input: string): Promise<string> => {
 
 export const generateOAuthURL = async (): Promise<string> => {
     const verifier = generateVerifier();
-    sessionStorage.setItem(PKCE_VERIFIER_KEY, verifier);
+    localStorage.setItem(PKCE_VERIFIER_KEY, verifier);
     const challenge = await sha256Base64Url(verifier);
+
+    const state = crypto.randomUUID();
+    localStorage.setItem('oauth_csrf_token', state);
 
     const params = new URLSearchParams({
         response_type: 'code',
         client_id: CLIENT_ID,
         redirect_uri: getRedirectUri(),
         scope: 'trade account_manage',
-        state: crypto.randomUUID(),
+        state,
         code_challenge: challenge,
         code_challenge_method: 'S256',
     });
@@ -69,21 +72,21 @@ export const exchangeCodeForToken = async (code: string): Promise<{ access_token
         throw new Error('Token exchange succeeded but no access_token in response');
     }
 
-    sessionStorage.setItem(
+    localStorage.setItem(
         AUTH_INFO_KEY,
         JSON.stringify({
             access_token: data.access_token,
             expires_at: data.expires_in ? Date.now() + data.expires_in * 1000 : null,
         })
     );
-    sessionStorage.removeItem(PKCE_VERIFIER_KEY);
+    localStorage.removeItem(PKCE_VERIFIER_KEY);
 
     return data;
 };
 
 export const getStoredToken = (): string | null => {
     try {
-        const info = JSON.parse(sessionStorage.getItem(AUTH_INFO_KEY) ?? 'null');
+        const info = JSON.parse(localStorage.getItem(AUTH_INFO_KEY) ?? 'null');
         if (!info) return null;
         if (info.expires_at && Date.now() >= info.expires_at) {
             clearTokens();
@@ -96,8 +99,8 @@ export const getStoredToken = (): string | null => {
 };
 
 export const clearTokens = (): void => {
-    sessionStorage.removeItem(AUTH_INFO_KEY);
-    sessionStorage.removeItem(PKCE_VERIFIER_KEY);
+    localStorage.removeItem(AUTH_INFO_KEY);
+    localStorage.removeItem(PKCE_VERIFIER_KEY);
 };
 
 export const refreshAccessToken = async () => {

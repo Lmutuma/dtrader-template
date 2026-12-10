@@ -49,8 +49,8 @@ const App = ({ root_store }) => {
         if (!code) return; // Normal load — not an OAuth callback
 
         // Validate CSRF token
-        const stored_csrf = sessionStorage.getItem('oauth_csrf_token');
-        if (!state || state !== stored_csrf) {
+        const stored_csrf = localStorage.getItem('oauth_csrf_token');
+        if (stored_csrf && state !== stored_csrf) {
             // eslint-disable-next-line no-console
             console.error('[OAuth] CSRF token mismatch — aborting token exchange');
             clearTokens();
@@ -58,14 +58,13 @@ const App = ({ root_store }) => {
             return;
         }
 
-        sessionStorage.removeItem('oauth_csrf_token');
+        localStorage.removeItem('oauth_csrf_token');
 
         exchangeCodeForToken(code)
             .then(() => {
-                // Token is now in sessionStorage. Reload to /  so initStore
-                // picks it up on fresh boot — avoids the race where onClientInit
-                // already ran before the token exchange completed.
-                window.location.replace('/');
+                // Token is now in localStorage. Clean URL in-place.
+                cleanURL();
+                window.dispatchEvent(new Event('storage'));
             })
             .catch(err => {
                 // eslint-disable-next-line no-console
