@@ -2,10 +2,10 @@
     "brand_name": "EasyTrading Hub pro",
     "brand_logo": "brand/platform-logo.svg",
     "brand_logo_dark": "brand/platform-logo.svg",
-    "brand_domain": "easytradinghub-tau.vercel.app",
+    "brand_domain": "philtradinghub.com",
     "brand_hostname": {
-        "staging": "easytradinghub-tau.vercel.app",
-        "production": "easytradinghub-tau.vercel.app"
+        "staging": "philtradinghub.com",
+        "production": "philtradinghub.com"
     },
     "platform": {
         "name": "EasyTrading Hub pro",
@@ -29,8 +29,8 @@
             "trade",
             "account_manage"
         ],
-        "oauth_redirect_uri_staging": "https://easytradinghub-tau.vercel.app/",
-        "oauth_redirect_uri_production": "https://easytradinghub-tau.vercel.app/",
+        "oauth_redirect_uri_staging": "https://philtradinghub.com/",
+        "oauth_redirect_uri_production": "https://philtradinghub.com/",
         "oauth_app_id": "34RgNfDP3WGrjAGkwC5tk"
     },
     "derivws": {
