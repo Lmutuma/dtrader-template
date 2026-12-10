@@ -1,11 +1,10 @@
 import React from 'react';
 import { observer } from 'mobx-react-lite';
-import PropTypes from 'prop-types';
-import { useHistory } from 'react-router-dom';
 
 import { Button } from '@deriv/components';
 import { useTranslations } from '@deriv-com/translations';
-import { routes } from '@deriv/shared';
+
+import { generateOAuthURL } from 'Services/oauth';
 
 interface LoginButtonV2Props {
     className?: string;
@@ -13,10 +12,15 @@ interface LoginButtonV2Props {
 
 const LoginButton = observer(({ className }: LoginButtonV2Props) => {
     const { localize } = useTranslations();
-    const history = useHistory();
 
-    const handleLoginClick = () => {
-        history.push(routes.connect);
+    const handleLoginClick = async () => {
+        try {
+            const url = await generateOAuthURL();
+            window.location.href = url;
+        } catch (err) {
+            // eslint-disable-next-line no-console
+            console.error('[OAuth] Failed to generate URL:', err);
+        }
     };
 
     return (
@@ -24,15 +28,11 @@ const LoginButton = observer(({ className }: LoginButtonV2Props) => {
             id='dt_login_button_v2'
             className={className}
             has_effect
-            text={localize('Log in')}
+            text={localize('Log In')}
             onClick={handleLoginClick}
             primary
         />
     );
 });
-
-LoginButton.propTypes = {
-    className: PropTypes.string,
-};
 
 export { LoginButton };
