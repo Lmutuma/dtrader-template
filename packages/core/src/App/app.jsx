@@ -66,7 +66,7 @@ const App = ({ root_store }) => {
                 // Clean URL first, then force a full reload after a short delay.
                 cleanURL();
                 setTimeout(() => {
-                    window.location.replace('/');
+                    window.location.replace('/trade');
                 }, 100);
             })
             .catch(err => {

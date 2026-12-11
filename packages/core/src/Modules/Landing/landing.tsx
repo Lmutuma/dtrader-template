@@ -58,10 +58,6 @@ const Landing = observer(() => {
                         <div className='etb-landing__brand-mark' />
                         <span>Phil Trading Hub</span>
                     </div>
-                    <nav className='etb-landing__nav-links'>
-                        <a href='#features'>Features</a>
-                        <a href='#faq'>FAQ</a>
-                    </nav>
                     <div className='etb-landing__nav-actions'>
                         <Button secondary rounded text={localize('Sign Up')} onClick={handleSignUp} />
                         <Button primary rounded text={localize('Log In')} onClick={handleLogin} />

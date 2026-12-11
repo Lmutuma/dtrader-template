@@ -1,11 +1,9 @@
 import React from 'react';
-import BinarySocket from '_common/base/socket_base';
 
-const MAX_TICKS = 50;
-
-type TTickData = {
-    epoch: number;
+export type TTickData = {
     quote: number;
+    epoch: number;
+    symbol: string;
 };
 
 type TState = {
@@ -15,11 +13,10 @@ type TState = {
     loading: boolean;
 };
 
-/**
- * Subscribe to ticks for a symbol and maintain a rolling buffer.
- * Also fetches the historical ticks on mount so the buffer is populated immediately.
- */
-export const useTicks = (symbol: string): TState => {
+const MAX_TICKS = 200;
+const WS_URL = 'wss://api.derivws.com/trading/v1/options/ws/public';
+
+export const useTicks = (symbol: string) => {
     const [state, setState] = React.useState<TState>({
         prices: [],
         tick_count: 0,
@@ -27,126 +24,80 @@ export const useTicks = (symbol: string): TState => {
         loading: true,
     });
 
-    const subscription_ref = React.useRef<{ unsubscribe: () => void } | null>(null);
-
     React.useEffect(() => {
         let cancelled = false;
-
-        // Reset state on symbol change
         setState({ prices: [], tick_count: 0, error: null, loading: true });
 
-        const append_tick = (tick: TTickData) => {
+        const ws = new WebSocket(WS_URL);
+
+        ws.onopen = () => {
             if (cancelled) return;
-            setState(prev => {
-                const next_prices = [...prev.prices, tick.quote];
-                if (next_prices.length > MAX_TICKS) {
-                    next_prices.splice(0, next_prices.length - MAX_TICKS);
-                }
-                return {
-                    prices: next_prices,
-                    tick_count: prev.tick_count + 1,
-                    error: null,
-                    loading: false,
-                };
-            });
+            // Subscribe to history
+            ws.send(
+                JSON.stringify({
+                    ticks_history: symbol,
+                    adjust_start_time: 1,
+                    count: MAX_TICKS,
+                    end: 'latest',
+                    start: 1,
+                    style: 'ticks',
+                    req_id: 1,
+                })
+            );
+            // Subscribe to live ticks
+            ws.send(
+                JSON.stringify({
+                    ticks: symbol,
+                    subscribe: 1,
+                    req_id: 2,
+                })
+            );
         };
 
-        // 1. Fetch historical ticks to prefill the buffer
-        BinarySocket.getTicksHistory({
-            ticks_history: symbol,
-            adjust_start_time: 1,
-            count: MAX_TICKS,
-            end: 'latest',
-            start: 1,
-            style: 'ticks',
-        })
-            .then(response => {
-                if (cancelled) return;
-                const { history } = response;
-                if (!history || !history.prices) return;
-
-                setState({
-                    prices: history.prices.slice(-MAX_TICKS),
-                    tick_count: history.prices.length,
-                    error: null,
-                    loading: false,
-                });
-            })
-            .catch(err => {
-                if (cancelled) return;
-                setState(prev => ({
-                    ...prev,
-                    error: err?.error?.message || 'Failed to load ticks history',
-                    loading: false,
-                }));
-            });
-
-        // 2. Subscribe to live ticks — but first ensure the WebSocket is open
-        const ensure_connection_and_subscribe = () => {
+        ws.onmessage = e => {
             if (cancelled) return;
-
             try {
-                // Force connection if socket isn't ready
-                if (!BinarySocket.isReady()) {
-                    BinarySocket.openNewConnection?.();
-                }
-
-                const subscriber = BinarySocket.subscribeTicks(symbol, response => {
-                    if (cancelled) return;
-                    if (response.error) {
-                        setState(prev => ({
-                            ...prev,
-                            error: response.error.message || 'Tick subscription error',
+                const data = JSON.parse(e.data);
+                if (data.msg_type === 'history' && data.history?.prices) {
+                    setState({
+                        prices: data.history.prices.slice(-MAX_TICKS),
+                        tick_count: data.history.prices.length,
+                        error: null,
+                        loading: false,
+                    });
+                } else if (data.msg_type === 'tick' && data.tick) {
+                    setState(prev => {
+                        const next = [...prev.prices, data.tick.quote];
+                        if (next.length > MAX_TICKS) next.splice(0, next.length - MAX_TICKS);
+                        return {
+                            prices: next,
+                            tick_count: prev.tick_count + 1,
+                            error: null,
                             loading: false,
-                        }));
-                        return;
-                    }
-                    if (response.tick) {
-                        append_tick(response.tick);
-                    }
-                });
-                subscription_ref.current = subscriber;
-            } catch (err: any) {
-                if (cancelled) return;
-                setState(prev => ({
-                    ...prev,
-                    error: err?.message || 'Failed to subscribe to ticks',
-                    loading: false,
-                }));
+                        };
+                    });
+                }
+            } catch {
+                /* ignore */
             }
         };
 
-        // Wait 500ms for socket to connect if it wasn't already, then subscribe
-        if (BinarySocket.isReady()) {
-            ensure_connection_and_subscribe();
-        } else {
-            const init_timer = setTimeout(() => {
-                ensure_connection_and_subscribe();
-            }, 800);
-            return () => {
-                cancelled = true;
-                clearTimeout(init_timer);
-                if (subscription_ref.current) {
-                    try {
-                        subscription_ref.current.unsubscribe();
-                    } catch {
-                        // ignore
-                    }
-                    subscription_ref.current = null;
-                }
-            };
-        }
+        ws.onerror = () => {
+            if (cancelled) return;
+            setState(prev => ({ ...prev, error: 'Connection error', loading: false }));
+        };
+
+        // Keep-alive every 25s
+        const ping = setInterval(() => {
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ time: 1 }));
+            }
+        }, 25000);
 
         return () => {
             cancelled = true;
-            if (subscription_ref.current) {
-                try {
-                    subscription_ref.current.unsubscribe();
-                } catch {
-                    // ignore — socket may already be closed
-                }
-                subscription_ref.current = null;
-            }
+            clearInterval(ping);
+            if (ws.readyState === WebSocket.OPEN) ws.close();
         };
     }, [symbol]);
 
