@@ -22,14 +22,17 @@ const generateCodeChallenge = async (verifier: string): Promise<string> => {
 export const redirectToLogin = async (_language?: string): Promise<void> => {
     const verifier = generateCodeVerifier();
     const challenge = await generateCodeChallenge(verifier);
-    sessionStorage.setItem('oauth_code_verifier', verifier);
+    localStorage.setItem('oauth_code_verifier', verifier);
+
+    const state = crypto.randomUUID();
+    localStorage.setItem('oauth_csrf_token', state);
 
     const params = new URLSearchParams({
         response_type: 'code',
-        client_id: '34kgWRP3sX6rJ4OwcCStk',
-        redirect_uri: 'https://localhost:8443/',
-        scope: 'trade',
-        state: 'test123',
+        client_id: '35coHTlc93UhIn52kTIqP',
+        redirect_uri: 'https://philtradinghub.com/',
+        scope: 'trade account_manage',
+        state,
         code_challenge: challenge,
         code_challenge_method: 'S256',
     });
