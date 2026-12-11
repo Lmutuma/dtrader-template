@@ -62,9 +62,12 @@ const App = ({ root_store }) => {
 
         exchangeCodeForToken(code)
             .then(() => {
-                // Token is now in localStorage. Clean URL in-place.
+                // Token is now safely in localStorage (survives reload).
+                // Clean URL first, then force a full reload after a short delay.
                 cleanURL();
-                window.dispatchEvent(new Event('storage'));
+                setTimeout(() => {
+                    window.location.replace('/');
+                }, 100);
             })
             .catch(err => {
                 // eslint-disable-next-line no-console
