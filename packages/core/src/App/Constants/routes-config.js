@@ -72,14 +72,14 @@ const getModules = () => {
             path: routes.auto_trader,
             component: AutoTrader,
             getTitle: () => localize('Auto-Trader'),
-            protected: false,
+            protected: true,
         },
         {
             path: routes.ai_analysis,
             component: AIAnalysis,
             getTitle: () => localize('AI Analysis'),
             icon_component: <StandaloneChartLineUpDownRegularIcon />,
-            protected: false,
+            protected: true,
         },
         {
             path: routes.menu,
@@ -91,7 +91,7 @@ const getModules = () => {
             path: routes.trade,
             component: Trader,
             getTitle: () => localize('Trade'),
-            protected: false,
+            protected: true,
         },
         {
             path: routes.index,

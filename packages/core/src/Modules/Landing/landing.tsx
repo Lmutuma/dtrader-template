@@ -1,15 +1,32 @@
 import React from 'react';
 import { useHistory } from 'react-router-dom';
+import { observer } from 'mobx-react-lite';
 
 import { Button } from '@deriv/components';
-import { routes } from '@deriv/shared';
+import { redirectToLogin, redirectToSignUp, routes } from '@deriv/shared';
+import { useStore } from '@deriv/stores';
 import { localize } from '@deriv-com/translations';
 
 import './landing.scss';
 
-const Landing = () => {
+const Landing = observer(() => {
+    const { client } = useStore();
+    const { is_logged_in } = client;
     const history = useHistory();
-    const go_to_trade = () => history.push(routes.trade);
+
+    const handleLogin = async () => {
+        if (is_logged_in) {
+            history.push(routes.trade);
+        } else {
+            await redirectToLogin();
+        }
+    };
+
+    const handleSignUp = () => {
+        redirectToSignUp();
+    };
+
+    const go_to_trade = handleLogin;
 
     const [live_price, set_live_price] = React.useState(1926.53);
     const [live_delta, set_live_delta] = React.useState(0.42);
@@ -39,12 +56,16 @@ const Landing = () => {
                 <div className='etb-landing__nav-inner'>
                     <div className='etb-landing__brand'>
                         <div className='etb-landing__brand-mark' />
-                        <span>EasyTrading Hub pro</span>
+                        <span>Phil Trading Hub</span>
                     </div>
                     <nav className='etb-landing__nav-links'>
                         <a href='#features'>Features</a>
                         <a href='#faq'>FAQ</a>
                     </nav>
+                    <div className='etb-landing__nav-actions'>
+                        <Button secondary rounded text={localize('Sign Up')} onClick={handleSignUp} />
+                        <Button primary rounded text={localize('Log In')} onClick={handleLogin} />
+                    </div>
                 </div>
             </header>
 
@@ -332,7 +353,7 @@ const Landing = () => {
                 <div className='etb-landing__faq-list'>
                     {[
                         {
-                            q: localize('What is EasyTrading Hub pro?'),
+                            q: localize('What is Phil Trading Hub?'),
                             a: localize(
                                 'A modern trading platform powered by Deriv, with AI analysis, auto-trader, and advanced risk controls.'
                             ),
@@ -340,7 +361,7 @@ const Landing = () => {
                         {
                             q: localize('Do I need a Deriv account?'),
                             a: localize(
-                                'Yes. EasyTrading Hub pro connects to Deriv to access market data and execute trades.'
+                                'Yes. Phil Trading Hub connects to Deriv to access market data and execute trades.'
                             ),
                         },
                         {
@@ -397,7 +418,7 @@ const Landing = () => {
             <footer className='etb-landing__footer'>
                 <div className='etb-landing__footer-brand'>
                     <div className='etb-landing__brand-mark' />
-                    <span>EasyTrading Hub pro</span>
+                    <span>Phil Trading Hub</span>
                 </div>
                 <p className='etb-body' style={{ fontSize: '0.75rem', maxWidth: '700px', margin: '16px auto 0' }}>
                     {localize(
@@ -408,11 +429,11 @@ const Landing = () => {
                     className='etb-body'
                     style={{ fontSize: '0.75rem', marginTop: '16px', color: 'var(--etb-text-muted)' }}
                 >
-                    © {new Date().getFullYear()} EasyTrading Hub pro
+                    © {new Date().getFullYear()} Phil Trading Hub
                 </p>
             </footer>
         </div>
     );
-};
+});
 
 export default Landing;

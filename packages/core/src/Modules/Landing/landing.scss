@@ -32,7 +32,7 @@
 .etb-landing .etb-number,
 .etb-landing .etb-data-chip,
 .etb-landing__live-price-value {
-    font-family: 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', "Consolas", monospace;
+    font-family: 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', 'Consolas', monospace;
 }
 
 /* ==========================================================================
@@ -104,6 +104,17 @@
         &:hover {
             color: var(--etb-text-primary);
         }
+    }
+}
+
+.etb-landing__nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-left: auto;
+
+    @media (max-width: 700px) {
+        gap: 8px;
     }
 }
 
