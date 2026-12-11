@@ -1,0 +1,13 @@
+/* Ensure the sidebar is visible on the /trade route */
+.app-shell .sidebar {
+    width: 48px !important;
+    min-width: 48px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+}
+
+/* Also ensure the main content area doesn't overlap the sidebar */
+.app-shell__main-content {
+    flex: 1 !important;
+    min-width: 0 !important;
+}

@@ -18,6 +18,7 @@ import ThemeToggle from './Components/Elements/theme-toggle';
 import AppContent from './AppContent';
 
 import 'Sass/app.scss';
+import './Components/Layout/trade-sidebar-fix.scss';
 
 const App = ({ root_store }) => {
     const i18nInstance = initializeI18n({
