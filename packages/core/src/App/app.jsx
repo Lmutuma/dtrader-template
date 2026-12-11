@@ -13,7 +13,6 @@ import { clearTokens, exchangeCodeForToken } from 'Services/oauth';
 import WS from 'Services/ws-methods';
 
 import { FORM_ERROR_MESSAGES } from '../Constants/form-error-messages';
-import ThemeToggle from './Components/Elements/theme-toggle';
 
 import AppContent from './AppContent';
 
@@ -135,7 +134,6 @@ const App = ({ root_store }) => {
     return (
         <Router basename={has_base ? `/${base}` : null}>
             <StoreProvider store={root_store}>
-                <ThemeToggle />
                 <BreakpointProvider>
                     <APIProvider>
                         <TranslationProvider defaultLang={language} i18nInstance={i18nInstance}>

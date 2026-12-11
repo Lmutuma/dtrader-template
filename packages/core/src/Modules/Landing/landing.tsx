@@ -45,7 +45,6 @@ const Landing = () => {
                         <a href='#features'>Features</a>
                         <a href='#faq'>FAQ</a>
                     </nav>
-                    <Button primary rounded text={localize('Log in')} onClick={go_to_trade} />
                 </div>
             </header>
 
