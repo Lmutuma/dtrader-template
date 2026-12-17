@@ -15,6 +15,7 @@ export const routes = {
     ai_analysis: '/ai-analysis',
     connect: '/connect',
     auto_trader: '/auto-trader',
+    signalforge: '/signalforge',
 
     // Reports routes
     reports: '/reports',

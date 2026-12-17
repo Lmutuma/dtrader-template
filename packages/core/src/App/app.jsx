@@ -15,6 +15,7 @@ import WS from 'Services/ws-methods';
 import { FORM_ERROR_MESSAGES } from '../Constants/form-error-messages';
 
 import AppContent from './AppContent';
+import SectionNav from './Components/Layout/SectionNav/section-nav';
 
 import 'Sass/app.scss';
 import './Components/Layout/trade-sidebar-fix.scss';
@@ -139,7 +140,10 @@ const App = ({ root_store }) => {
                         <TranslationProvider defaultLang={language} i18nInstance={i18nInstance}>
                             {/* This is required as translation provider uses suspense to reload language */}
                             <React.Suspense fallback={<Loading />}>
-                                <AppContent passthrough={platform_passthrough} />
+                                <>
+                                    <SectionNav />
+                                    <AppContent passthrough={platform_passthrough} />
+                                </>
                             </React.Suspense>
                         </TranslationProvider>
                     </APIProvider>

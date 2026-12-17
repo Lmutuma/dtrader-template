@@ -22,6 +22,7 @@ const MenuPage = React.lazy(() => import(/* webpackChunkName: "menu" */ 'Modules
 const AIAnalysis = React.lazy(() => import(/* webpackChunkName: "ai-analysis" */ 'Modules/AIAnalysis'));
 
 const AutoTrader = React.lazy(() => import(/* webpackChunkName: "auto-trader" */ 'Modules/AutoTrader'));
+const SignalForge = React.lazy(() => import(/* webpackChunkName: "signalforge" */ 'Modules/SignalForge'));
 
 const Connect = React.lazy(() => import(/* webpackChunkName: "connect" */ 'Modules/Connect'));
 
@@ -72,6 +73,13 @@ const getModules = () => {
             path: routes.auto_trader,
             component: AutoTrader,
             getTitle: () => localize('Auto-Trader'),
+            protected: true,
+        },
+
+        {
+            path: routes.signalforge,
+            component: SignalForge,
+            getTitle: () => localize('SIGNALFORGE'),
             protected: true,
         },
         {
