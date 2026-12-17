@@ -4,8 +4,8 @@ import { Button } from '@deriv/components';
 import { localize } from '@deriv-com/translations';
 
 import SignalForgeCard from './signalforge-card';
-import { loadCards, saveCards, newCard } from './signalforge-store';
 import type { TSignalForgeCard } from './signalforge-store';
+import { loadCards, newCard, saveCards } from './signalforge-store';
 
 import './signalforge.scss';
 

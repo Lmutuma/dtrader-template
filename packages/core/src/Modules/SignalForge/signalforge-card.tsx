@@ -1,8 +1,6 @@
 import React from 'react';
 
-import { Button } from '@deriv/components';
-
-import type { TSignalForgeCard, TCondition } from './signalforge-store';
+import type { TCondition, TSignalForgeCard } from './signalforge-store';
 
 type TProps = {
     card: TSignalForgeCard;
