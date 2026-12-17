@@ -4,16 +4,17 @@
     left: 0;
     right: 0;
     z-index: 9999;
-    background: rgba(8, 13, 26, 0.98);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
-    padding: 0 24px;
+    background: #181c25;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0 16px;
+    height: 56px;
 
     &__inner {
         display: flex;
-        gap: 4px;
-        max-width: 1200px;
-        margin: 0 auto;
+        gap: 2px;
+        max-width: 100%;
+        height: 100%;
+        align-items: stretch;
         overflow-x: auto;
     }
 
@@ -21,44 +22,65 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 18px 28px;
+        padding: 0 20px;
         background: transparent;
         border: none;
-        color: rgba(255, 255, 255, 0.65);
-        font-size: 1.05rem;
-        font-weight: 600;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.95rem;
+        font-weight: 500;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition:
+            color 0.15s ease,
+            background 0.15s ease;
         border-bottom: 2px solid transparent;
         white-space: nowrap;
+        height: 100%;
 
         &:hover {
             color: #fff;
-            background: rgba(59, 130, 246, 0.08);
+            background: rgba(255, 255, 255, 0.03);
         }
 
         &--active {
             color: #fff;
             border-bottom-color: #3b82f6;
-            background: rgba(59, 130, 246, 0.12);
         }
     }
 
     &__icon {
-        font-size: 1.3rem;
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    &__label {
+        letter-spacing: 0.02em;
     }
 
     @media (max-width: 600px) {
+        height: 48px;
+
         &__tab {
-            padding: 12px 14px;
+            padding: 0 12px;
             font-size: 0.85rem;
+        }
+
+        &__icon {
+            font-size: 0.9rem;
         }
     }
 }
 
-/* Push the app shell content down when nav is present */
+/* Push the app shell content down by exactly the nav height (no gap) */
 body:not(.sf-landing) .app-contents,
 body:not(.sf-landing) .app-shell,
 body:not(.sf-landing) .derivatives-trader {
-    padding-top: 64px !important;
+    padding-top: 56px !important;
+}
+
+@media (max-width: 600px) {
+    body:not(.sf-landing) .app-contents,
+    body:not(.sf-landing) .app-shell,
+    body:not(.sf-landing) .derivatives-trader {
+        padding-top: 48px !important;
+    }
 }
