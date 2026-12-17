@@ -1,8 +1,10 @@
 .sf-section-nav {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 999;
-    background: rgba(8, 13, 26, 0.95);
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(8, 13, 26, 0.98);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(59, 130, 246, 0.2);
     padding: 0 24px;
@@ -52,4 +54,11 @@
             font-size: 0.85rem;
         }
     }
+}
+
+/* Push the app shell content down when nav is present */
+body:not(.sf-landing) .app-contents,
+body:not(.sf-landing) .app-shell,
+body:not(.sf-landing) .derivatives-trader {
+    padding-top: 64px !important;
 }

@@ -27,8 +27,17 @@ const SectionNav = observer(() => {
         return location.pathname.startsWith(path);
     };
 
-    // Hide nav on landing page (root path)
-    if (location.pathname === '/' || location.pathname === '') {
+    // Hide nav on landing page (root path) - also toggle body class for CSS targeting
+    const is_landing = location.pathname === '/' || location.pathname === '';
+    React.useEffect(() => {
+        if (is_landing) {
+            document.body.classList.add('sf-landing');
+        } else {
+            document.body.classList.remove('sf-landing');
+        }
+    }, [is_landing]);
+
+    if (is_landing) {
         return null;
     }
 
