@@ -5,7 +5,7 @@
     background: rgba(8, 13, 26, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(59, 130, 246, 0.2);
-    padding: 0 16px;
+    padding: 0 24px;
 
     &__inner {
         display: flex;
@@ -19,11 +19,11 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 14px 20px;
+        padding: 18px 28px;
         background: transparent;
         border: none;
         color: rgba(255, 255, 255, 0.65);
-        font-size: 0.9rem;
+        font-size: 1.05rem;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -43,7 +43,7 @@
     }
 
     &__icon {
-        font-size: 1.1rem;
+        font-size: 1.3rem;
     }
 
     @media (max-width: 600px) {

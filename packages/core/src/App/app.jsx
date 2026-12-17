@@ -139,11 +139,9 @@ const App = ({ root_store }) => {
                     <APIProvider>
                         <TranslationProvider defaultLang={language} i18nInstance={i18nInstance}>
                             {/* This is required as translation provider uses suspense to reload language */}
+                            <SectionNav />
                             <React.Suspense fallback={<Loading />}>
-                                <>
-                                    <SectionNav />
-                                    <AppContent passthrough={platform_passthrough} />
-                                </>
+                                <AppContent passthrough={platform_passthrough} />
                             </React.Suspense>
                         </TranslationProvider>
                     </APIProvider>

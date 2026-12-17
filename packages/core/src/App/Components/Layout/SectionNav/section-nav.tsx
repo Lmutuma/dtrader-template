@@ -27,6 +27,11 @@ const SectionNav = observer(() => {
         return location.pathname.startsWith(path);
     };
 
+    // Hide nav on landing page (root path)
+    if (location.pathname === '/' || location.pathname === '') {
+        return null;
+    }
+
     return (
         <nav className='sf-section-nav'>
             <div className='sf-section-nav__inner'>
