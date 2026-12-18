@@ -163,8 +163,3 @@ export const useAutoTraderEngine = () => {
 
     return { state, start, stop };
 };
-
-// Extended auto-trader fields (added by Phil Trading Hub enhancements)
-// - risk_percent: use % of balance instead of fixed stake
-// - trailing_stop_percent: stop if profit drops below X% from peak
-// - session_stats: aggregate performance metrics
