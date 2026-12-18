@@ -1,6 +1,6 @@
 /* postcss-bem-linter: ignore */
 html {
-    font-size: 62.5%; // Set root font size to 10px (1rem) to convert units in base 10
+    font-size: 100%; // Default root font size: 16px (1rem)
 
     /** TODO: define breakpoints */
     // @include breakpoints(big-desktop) {
