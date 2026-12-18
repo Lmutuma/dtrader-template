@@ -324,6 +324,8 @@ export default class ClientStore extends BaseStore {
         const action_param = search_params?.get('action');
         const loginid_param = search_params?.get('loginid');
 
+        let login_attempt_succeeded = true;
+
         if (getStoredToken()) {
             // Set is_logging_in to true while we wait for authorization
             this.setIsLoggingIn(true);
@@ -353,10 +355,13 @@ export default class ClientStore extends BaseStore {
             } catch (error) {
                 // eslint-disable-next-line no-console
                 console.error('[Auth] Account init failed:', error);
-                // Only clear tokens on auth errors (401/403), not transient network errors.
                 const status = error?.status;
                 if (status === 401 || status === 403) {
                     clearTokens();
+                    login_attempt_succeeded = false;
+                } else {
+                    // Network error — keep is_logging_in true so user stays on /trade
+                    login_attempt_succeeded = false;
                 }
             }
         }
@@ -415,7 +420,12 @@ export default class ClientStore extends BaseStore {
         // Since payout_currencies endpoint has been removed, use USD as default
         this.responsePayoutCurrencies(['USD']);
 
-        this.setIsLoggingIn(false);
+        // Only flip is_logging_in to false if the login attempt actually completed
+        // (or failed with an auth error). On network errors, keep it true so the
+        // route guard lets the user stay on /trade — they can refresh to retry.
+        if (login_attempt_succeeded || !getStoredToken()) {
+            this.setIsLoggingIn(false);
+        }
         this.setInitialized(true);
 
         // Clean up URL parameters
