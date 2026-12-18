@@ -16,6 +16,7 @@ import {
 import { getInitialLanguage, localize } from '@deriv-com/translations';
 
 import { requestRestLogout, WS } from 'Services';
+
 import { fetchAccounts, fetchOTP } from '../Services/accounts-api';
 import { clearTokens, generateOAuthURL, getStoredToken } from '../Services/oauth';
 
@@ -347,13 +348,16 @@ export default class ClientStore extends BaseStore {
                 BinarySocket.setWSUrl(ws_url);
                 BinarySocket.closeAndOpenNewConnection();
 
-                // Wait for balance response which serves as authorization.
-                // socket-general.js processes the balance response and calls authorizeAccount().
-                await BinarySocket.wait('balance');
+                // socket-general.js handles the balance response and calls
+                // authorizeAccount() — no need to block on wait().
             } catch (error) {
                 // eslint-disable-next-line no-console
                 console.error('[Auth] Account init failed:', error);
-                clearTokens();
+                // Only clear tokens on auth errors (401/403), not transient network errors.
+                const status = error?.status;
+                if (status === 401 || status === 403) {
+                    clearTokens();
+                }
             }
         }
 
