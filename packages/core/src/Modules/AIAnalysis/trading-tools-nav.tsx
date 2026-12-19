@@ -107,7 +107,7 @@ const TradingToolsNav = () => {
         };
     }, [location.pathname, location.search, is_on_ai_page, is_on_auto_trader_page]);
 
-    const go_to_ai = () => history.push(`${routes.ai_analysis}?symbol=${encodeURIComponent(current_symbol)}`);
+    const go_to_ai = () => history.push(`/auto-trader?tab=ai&symbol=${encodeURIComponent(current_symbol)}`);
     const go_to_auto_trader = () => history.push(routes.auto_trader);
     const go_to_trade = () => history.push(routes.trade);
 
