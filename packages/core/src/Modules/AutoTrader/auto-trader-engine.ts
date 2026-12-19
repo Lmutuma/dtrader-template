@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { TAutoTraderConfig } from './auto-trader-settings';
+import { useTradeExecutor } from './use-trade-executor';
 
 export type TAutoTraderStatus = 'idle' | 'running' | 'stopped';
 export type TTradeResult = 'win' | 'loss' | null;
@@ -36,14 +37,9 @@ const DEFAULT_CONFIG: TAutoTraderConfig = {
     duration: 5,
 };
 
-const placeholder_trade = async (): Promise<'win' | 'loss'> => {
-    await new Promise(resolve => {
-        setTimeout(resolve, 1500);
-    });
-    return Math.random() < 0.5 ? 'win' : 'loss';
-};
-
 export const useAutoTraderEngine = () => {
+    const { place_trade, is_placing, error: trade_error } = useTradeExecutor();
+
     const [config, set_config_state] = React.useState<TAutoTraderConfig>(DEFAULT_CONFIG);
     const [status, set_status] = React.useState<TAutoTraderStatus>('idle');
     const [trades_executed, set_trades_executed] = React.useState(0);
@@ -106,14 +102,27 @@ export const useAutoTraderEngine = () => {
             }
 
             // eslint-disable-next-line no-await-in-loop
-            const result = await placeholder_trade();
+            const trade_result = await place_trade({
+                symbol: (window as any).__deriv_current_symbol || 'R_100',
+                contract_type: config.contract_type,
+                stake: config.stake,
+                duration: config.duration,
+                duration_unit: 't',
+            });
+
             if (!running_ref.current) return;
+
+            if (!trade_result) {
+                stop_with_reason(`Trade failed: ${trade_error || 'Unknown error'}`);
+                return;
+            }
+
+            const result: 'win' | 'loss' = trade_result.won ? 'win' : 'loss';
+            const trade_pnl = trade_result.profit;
 
             trades += 1;
             set_trades_executed(trades);
             set_last_trade_result(result);
-
-            const trade_pnl = result === 'win' ? config.stake * 0.9 : -config.stake;
 
             if (result === 'win') {
                 pnl += trade_pnl;
