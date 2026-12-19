@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { fetchOTP } from 'Services/accounts-api';
 import WS from 'Services/ws-methods';
 
 export type TTradeConfig = {
@@ -21,6 +22,46 @@ export type TTradeResult = {
     exit_time?: number;
 };
 
+const wait_for_ws_open = (max_ms = 5000): Promise<void> => {
+    return new Promise((resolve, reject) => {
+        const start = Date.now();
+        const check = () => {
+            if (WS.isReady?.() || WS.connection?.readyState === 1) {
+                resolve();
+            } else if (Date.now() - start > max_ms) {
+                reject(new Error('WebSocket reconnect timeout'));
+            } else {
+                setTimeout(check, 100);
+            }
+        };
+        check();
+    });
+};
+
+const ensure_ws_connected = async (): Promise<void> => {
+    // Check if the WS is already open
+    if (WS.isReady?.() || WS.connection?.readyState === 1) {
+        return;
+    }
+
+    // WS is not ready — fetch a fresh OTP and reconnect
+    const loginid = localStorage.getItem('active_loginid');
+    if (!loginid) {
+        throw new Error('No active account — please log in again');
+    }
+
+    // eslint-disable-next-line no-console
+    console.log('[TradeExecutor] WS not ready, fetching fresh OTP...');
+
+    const fresh_otp = await fetchOTP(loginid);
+    WS.setWSUrl?.(fresh_otp);
+    WS.closeAndOpenNewConnection?.();
+
+    await wait_for_ws_open();
+    // eslint-disable-next-line no-console
+    console.log('[TradeExecutor] WS reconnected with fresh OTP');
+};
+
 export const useTradeExecutor = () => {
     const [is_placing, set_is_placing] = React.useState(false);
     const [last_result, set_last_result] = React.useState<TTradeResult | null>(null);
@@ -31,6 +72,9 @@ export const useTradeExecutor = () => {
         set_error(null);
 
         try {
+            // 0. Ensure WS is connected (reconnect with fresh OTP if needed)
+            await ensure_ws_connected();
+
             // 1. Subscribe to proposal — get one response then unsubscribe
             const proposal = await new Promise<any>((resolve, reject) => {
                 const req = {
