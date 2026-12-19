@@ -35,6 +35,7 @@ const DEFAULT_CONFIG: TAutoTraderConfig = {
     take_profit: 20,
     contract_type: 'CALL',
     duration: 5,
+    symbol: '',
 };
 
 export const useAutoTraderEngine = () => {
@@ -103,7 +104,7 @@ export const useAutoTraderEngine = () => {
 
             // eslint-disable-next-line no-await-in-loop
             const trade_result = await place_trade({
-                symbol: (window as any).__deriv_current_symbol || 'R_100',
+                symbol: config.symbol || (window as any).__deriv_current_symbol || 'R_100',
                 contract_type: config.contract_type,
                 stake: config.stake,
                 duration: config.duration,
