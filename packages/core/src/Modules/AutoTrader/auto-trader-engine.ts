@@ -103,9 +103,9 @@ export const useAutoTraderEngine = () => {
                 return;
             }
 
-            // eslint-disable-next-line no-await-in-loop
             let trade_result = null;
             try {
+                // eslint-disable-next-line no-await-in-loop
                 trade_result = await place_trade({
                     symbol: config.symbol || (window as any).__deriv_current_symbol || 'R_100',
                     contract_type: config.contract_type,
@@ -119,7 +119,27 @@ export const useAutoTraderEngine = () => {
                 console.error('[AutoTrader] Trade error:', err);
                 trades += 1;
                 set_trades_executed(trades);
-                // Continue loop — don't stop on single trade failure
+                set_last_trade_result('loss');
+                set_consecutive_losses(prev => {
+                    const next = prev + 1;
+                    if (next >= config.stop_after_loss) {
+                        stop_with_reason(`Stop after ${config.stop_after_loss} consecutive losses`);
+                    }
+                    return next;
+                });
+                const now = new Date();
+                const failed_index = trades;
+                set_recent_trades(prev => {
+                    const new_trade = {
+                        index: failed_index,
+                        result: 'loss' as const,
+                        stake: config.stake,
+                        pnl: -config.stake,
+                        time: now.toLocaleTimeString('en-GB', { hour12: false }),
+                    };
+                    return [new_trade, ...prev].slice(0, 5);
+                });
+                // eslint-disable-next-line no-continue
                 continue;
             }
 
@@ -128,6 +148,7 @@ export const useAutoTraderEngine = () => {
             if (!trade_result) {
                 trades += 1;
                 set_trades_executed(trades);
+                // eslint-disable-next-line no-continue
                 continue;
             }
 

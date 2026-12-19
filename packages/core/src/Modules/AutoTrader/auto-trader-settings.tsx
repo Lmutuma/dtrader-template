@@ -98,6 +98,8 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
                         <option value='DIGITUNDER'>{localize('Under')}</option>
                         <option value='DIGITEVEN'>{localize('Even')}</option>
                         <option value='DIGITODD'>{localize('Odd')}</option>
+                        <option value='DIGITMATCH'>{localize('Matches')}</option>
+                        <option value='DIGITDIFF'>{localize('Differs')}</option>
                     </select>
                 </div>
                 <div className='etb-auto-settings__field'>

@@ -224,6 +224,11 @@ const AutoTrader = () => {
                 Automated trading involves risk. This is a simulation mode — no real trades are placed until you log in
                 to a Deriv account. Always test strategies on a demo account first.
             </div>
+
+            {/* AI ANALYSIS — best market scanner */}
+            <div className='etb-auto__ai-section'>
+                <AIAnalysis />
+            </div>
         </div>
     );
 };
