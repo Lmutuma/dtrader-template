@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { getStoredToken } from 'Services/oauth';
+
 import type { TAutoTraderConfig } from './auto-trader-settings';
 import { useTradeExecutor } from './use-trade-executor';
 
@@ -86,6 +88,11 @@ export const useAutoTraderEngine = () => {
         let daily = 0;
 
         while (running_ref.current) {
+            // Check if token is still valid before each trade
+            if (!getStoredToken()) {
+                stop_with_reason('Session expired — please log in again');
+                return;
+            }
             if (trades >= config.max_trades) {
                 stop_with_reason(`Max trades reached (${config.max_trades})`);
                 return;
@@ -148,6 +155,26 @@ export const useAutoTraderEngine = () => {
             if (!trade_result) {
                 trades += 1;
                 set_trades_executed(trades);
+                set_last_trade_result('loss');
+                const failed_now = new Date();
+                const failed_idx = trades;
+                set_recent_trades(prev => {
+                    const new_trade = {
+                        index: failed_idx,
+                        result: 'loss' as const,
+                        stake: config.stake,
+                        pnl: -config.stake,
+                        time: failed_now.toLocaleTimeString('en-GB', { hour12: false }),
+                    };
+                    return [new_trade, ...prev].slice(0, 5);
+                });
+                set_consecutive_losses(prev => {
+                    const next = prev + 1;
+                    if (next >= config.stop_after_loss) {
+                        stop_with_reason(`Stop after ${config.stop_after_loss} consecutive losses`);
+                    }
+                    return next;
+                });
                 // eslint-disable-next-line no-continue
                 continue;
             }
