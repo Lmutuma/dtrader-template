@@ -12,6 +12,7 @@ export type TAutoTraderConfig = {
     contract_type: string;
     duration: number;
     symbol: string;
+    barrier: number;
 };
 
 const SYMBOL_OPTIONS = [
@@ -98,6 +99,17 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
                         <option value='DIGITEVEN'>{localize('Even')}</option>
                         <option value='DIGITODD'>{localize('Odd')}</option>
                     </select>
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Barrier (digit 0-9)')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.barrier)}
+                        onChange={handle_numeric('barrier')}
+                        disabled={disabled}
+                        min='0'
+                        max='9'
+                    />
                 </div>
             </div>
 

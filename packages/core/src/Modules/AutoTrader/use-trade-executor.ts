@@ -35,7 +35,7 @@ export const useTradeExecutor = () => {
             const proposal = await new Promise<any>((resolve, reject) => {
                 const req = {
                     proposal: 1,
-                    subscribe: 0, // single response
+                    subscribe: 0,
                     amount: config.stake,
                     basis: 'stake',
                     contract_type: config.contract_type,
@@ -46,10 +46,15 @@ export const useTradeExecutor = () => {
                     ...(config.barrier !== undefined && { barrier: String(config.barrier) }),
                 };
 
+                const timeout = setTimeout(() => {
+                    reject(new Error('Proposal timeout (15s)'));
+                }, 15000);
+
                 let settled = false;
                 WS.subscribeProposal(req, (response: any) => {
                     if (settled) return;
                     settled = true;
+                    clearTimeout(timeout);
                     if (response.error) {
                         reject(new Error(response.error.message || 'Proposal failed'));
                     } else if (response.proposal) {

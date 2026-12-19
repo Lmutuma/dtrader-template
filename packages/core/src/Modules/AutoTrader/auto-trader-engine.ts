@@ -36,6 +36,7 @@ const DEFAULT_CONFIG: TAutoTraderConfig = {
     contract_type: 'CALL',
     duration: 5,
     symbol: '',
+    barrier: 5,
 };
 
 export const useAutoTraderEngine = () => {
@@ -103,19 +104,31 @@ export const useAutoTraderEngine = () => {
             }
 
             // eslint-disable-next-line no-await-in-loop
-            const trade_result = await place_trade({
-                symbol: config.symbol || (window as any).__deriv_current_symbol || 'R_100',
-                contract_type: config.contract_type,
-                stake: config.stake,
-                duration: config.duration,
-                duration_unit: 't',
-            });
+            let trade_result = null;
+            try {
+                trade_result = await place_trade({
+                    symbol: config.symbol || (window as any).__deriv_current_symbol || 'R_100',
+                    contract_type: config.contract_type,
+                    stake: config.stake,
+                    barrier: config.barrier,
+                    duration: config.duration,
+                    duration_unit: 't',
+                });
+            } catch (err: any) {
+                // eslint-disable-next-line no-console
+                console.error('[AutoTrader] Trade error:', err);
+                trades += 1;
+                set_trades_executed(trades);
+                // Continue loop — don't stop on single trade failure
+                continue;
+            }
 
             if (!running_ref.current) return;
 
             if (!trade_result) {
-                stop_with_reason(`Trade failed: ${trade_error || 'Unknown error'}`);
-                return;
+                trades += 1;
+                set_trades_executed(trades);
+                continue;
             }
 
             const result: 'win' | 'loss' = trade_result.won ? 'win' : 'loss';
