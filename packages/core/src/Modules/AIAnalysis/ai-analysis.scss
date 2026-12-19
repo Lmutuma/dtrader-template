@@ -1143,3 +1143,155 @@
 }
 
 /* Ensure content sits above the background */
+
+
+/* ==========================================================================
+   AI MARKET SCANNER — best-market UI
+   ========================================================================== */
+.etb-ai__scanner {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin: 20px auto;
+    max-width: 1200px;
+    position: relative;
+    z-index: 2;
+}
+
+.etb-ai__scanner-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.etb-ai__scanner-label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+.etb-ai__scanner-select {
+    background: #0a0e1a;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 8px;
+    padding: 12px 18px;
+    color: #fff;
+    font-size: 1.05rem;
+    min-width: 240px;
+    cursor: pointer;
+    outline: none;
+
+    &:focus {
+        border-color: #3b82f6;
+    }
+}
+
+.etb-ai__scanner-status {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.etb-ai__markets {
+    max-width: 1200px;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.etb-ai__market-card {
+    display: grid;
+    grid-template-columns: 60px 1fr 220px 120px;
+    gap: 24px;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 12px;
+    padding: 24px 32px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: rgba(59, 130, 246, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+    }
+}
+
+.etb-ai__market-rank {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #3b82f6;
+    text-align: center;
+}
+
+.etb-ai__market-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.etb-ai__market-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.etb-ai__market-symbol {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.etb-ai__market-reason {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 4px;
+}
+
+.etb-ai__market-score {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.etb-ai__market-score-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #10b981;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+}
+
+.etb-ai__market-score-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.etb-ai__market-score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    transition: width 0.4s ease;
+}
+
+@media (max-width: 768px) {
+    .etb-ai__market-card {
+        grid-template-columns: 40px 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .etb-ai__market-score {
+        grid-column: 1 / -1;
+    }
+}

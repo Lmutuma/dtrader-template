@@ -52,7 +52,7 @@ const AIAnalysis = observer(() => {
     const apply_to_auto_trader = (symbol: string) => {
         localStorage.setItem('autotrader_ai_symbol', symbol);
         localStorage.setItem('autotrader_ai_contract_type', contract_type);
-        history.push('/auto-trader');
+        window.location.href = '/auto-trader';
     };
 
     const time_str = last_scan ? new Date(last_scan).toLocaleTimeString('en-GB', { hour12: false }) : '—';
