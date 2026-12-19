@@ -1,26 +1,70 @@
 // React import removed (new JSX transform)
-import { useHistory } from 'react-router-dom';
+import React from 'react';
+import { useHistory, useLocation } from 'react-router-dom';
 
 import { Button } from '@deriv/components';
-import { StandaloneChevronLeftRegularIcon, StandaloneChartLineUpDownRegularIcon } from '@deriv/quill-icons';
+import { StandaloneChartLineUpDownRegularIcon, StandaloneChevronLeftRegularIcon } from '@deriv/quill-icons';
 import { routes } from '@deriv/shared';
 import { localize } from '@deriv-com/translations';
 
+import AIAnalysis from 'Modules/AIAnalysis/ai-analysis';
+
+import { useAutoTraderEngine } from './auto-trader-engine';
 import AutoTraderSettings from './auto-trader-settings';
 import AutoTraderStatus from './auto-trader-status';
-import { useAutoTraderEngine } from './auto-trader-engine';
 
 import './auto-trader.scss';
 
 const AutoTrader = () => {
     const history = useHistory();
+    const location = useLocation();
     const { state, start, stop } = useAutoTraderEngine();
+
+    const [active_tab, set_active_tab] = React.useState<'auto' | 'ai'>(() => {
+        const params = new URLSearchParams(location.search);
+        return params.get('tab') === 'ai' ? 'ai' : 'auto';
+    });
 
     const is_running = state.status === 'running';
     const is_stopped = state.status === 'stopped';
 
+    if (active_tab === 'ai') {
+        return (
+            <div className='etb-auto'>
+                <div className='etb-auto__sub-tabs'>
+                    <button
+                        className='etb-auto__sub-tab'
+                        onClick={() => {
+                            set_active_tab('auto');
+                            history.replace('/auto-trader');
+                        }}
+                    >
+                        Auto-Trader
+                    </button>
+                    <button className='etb-auto__sub-tab etb-auto__sub-tab--active'>AI Analysis</button>
+                    <button className='etb-auto__sub-tab' onClick={() => history.push(routes.trade)}>
+                        ← Back to Trade
+                    </button>
+                </div>
+                <AIAnalysis />
+            </div>
+        );
+    }
+
     return (
         <div className='etb-auto'>
+            <div className='etb-auto__sub-tabs'>
+                <button className='etb-auto__sub-tab etb-auto__sub-tab--active'>Auto-Trader</button>
+                <button
+                    className='etb-auto__sub-tab'
+                    onClick={() => {
+                        set_active_tab('ai');
+                        history.replace('/auto-trader?tab=ai');
+                    }}
+                >
+                    AI Analysis
+                </button>
+            </div>
             {/* HERO BAR */}
             <div className='etb-auto__hero-bar'>
                 <div className='etb-auto__hero-left'>
@@ -30,12 +74,7 @@ const AutoTrader = () => {
                         secondary
                         text={localize('Back to Trade')}
                     />
-                    <Button
-                        icon={<StandaloneChartLineUpDownRegularIcon />}
-                        onClick={() => history.push(routes.ai_analysis)}
-                        primary
-                        text={localize('AI Analysis')}
-                    />
+                    {/* AI Analysis is now a tab — no separate button */}
                 </div>
                 <div className='etb-auto__hero-center'>
                     <div className='etb-auto__hero-label'>AUTO-TRADER</div>

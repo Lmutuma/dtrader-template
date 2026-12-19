@@ -803,3 +803,35 @@
         transform: translateY(-6px);
     }
 }
+
+/* SUB-TABS */
+.etb-auto__sub-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 16px 48px;
+    background: rgba(8, 13, 26, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.etb-auto__sub-tab {
+    padding: 10px 24px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    &--active {
+        color: #fff;
+        background: rgba(59, 130, 246, 0.15);
+        border-bottom: 2px solid #3b82f6;
+    }
+}

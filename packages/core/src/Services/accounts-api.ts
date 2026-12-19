@@ -27,13 +27,25 @@ const getHeaders = (includeContentType = true): HeadersInit => {
 };
 
 /** Fetch wrapper: retries once with a refreshed token on 401. */
-const apiFetch = async (url: string, options: RequestInit = {}, includeContentType = true): Promise<Response> => {
-    const res = await fetch(url, { ...options, headers: getHeaders(includeContentType) });
-    if (res.status === 401) {
-        await refreshAccessToken();
-        return fetch(url, { ...options, headers: getHeaders(includeContentType) });
+const apiFetch = async (url: string, options: RequestInit = {}, includeContentType = true, retries = 3): Promise<Response> => {
+    let last_error: any = null;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+            const res = await fetch(url, { ...options, headers: getHeaders(includeContentType) });
+            if (res.status === 401) {
+                await refreshAccessToken();
+                return fetch(url, { ...options, headers: getHeaders(includeContentType) });
+            }
+            return res;
+        } catch (err) {
+            last_error = err;
+            if (attempt < retries) {
+                // Wait before retry: 500ms, 1s, 2s
+                await new Promise(resolve => setTimeout(resolve, 500 * Math.pow(2, attempt)));
+            }
+        }
     }
-    return res;
+    throw last_error;
 };
 
 /** GET /trading/v1/options/accounts */
