@@ -48,10 +48,15 @@ export const useTradeExecutor = () => {
             const proposal: any = await new Promise((resolve, reject) => {
                 const timeout = setTimeout(() => reject(new Error('Proposal timeout (15s)')), 15000);
                 let settled = false;
-                WS.subscribeProposal(proposal_request, (response: any) => {
+                const subscription = WS.subscribeProposal(proposal_request, (response: any) => {
                     if (settled) return;
                     settled = true;
                     clearTimeout(timeout);
+                    try {
+                        subscription?.unsubscribe?.();
+                    } catch {
+                        /* ignore */
+                    }
                     if (response.error) {
                         reject(new Error(response.error.message || 'Proposal failed'));
                     } else if (response.proposal) {
@@ -80,10 +85,16 @@ export const useTradeExecutor = () => {
             // 3. Settlement tracking via existing WS
             const result: TTradeResult = await new Promise((resolve, reject) => {
                 const timeout = setTimeout(() => reject(new Error('Settlement timeout (120s)')), 120000);
+                let tracking_sub: any = null;
 
-                WS.subscribeProposalOpenContract(contract_id, (response: any) => {
+                tracking_sub = WS.subscribeProposalOpenContract(contract_id, (response: any) => {
                     if (response.error) {
                         clearTimeout(timeout);
+                        try {
+                            tracking_sub?.unsubscribe?.();
+                        } catch {
+                            /* ignore */
+                        }
                         reject(new Error(response.error.message || 'Tracking failed'));
                         return;
                     }
@@ -91,6 +102,11 @@ export const useTradeExecutor = () => {
                     if (!c) return;
                     if (c.is_sold) {
                         clearTimeout(timeout);
+                        try {
+                            tracking_sub?.unsubscribe?.();
+                        } catch {
+                            /* ignore */
+                        }
                         resolve({
                             contract_id: String(c.contract_id),
                             won: Number(c.profit) > 0,
