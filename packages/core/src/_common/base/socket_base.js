@@ -1,7 +1,8 @@
 import DerivAPIBasic from '@deriv/deriv-api/dist/DerivAPIBasic';
-import { getAccountType, cloneObject, State, getApiV4BaseUrl } from '@deriv/shared';
-import SocketCache from './socket_cache';
+import { cloneObject, getAccountType, getApiV4BaseUrl, State } from '@deriv/shared';
+
 import APIMiddleware from './api_middleware';
+import SocketCache from './socket_cache';
 
 /*
  * An abstraction layer over native javascript WebSocket,
@@ -10,6 +11,7 @@ import APIMiddleware from './api_middleware';
  */
 const BinarySocketBase = (() => {
     let deriv_api, binary_socket, client_store;
+    let ping_interval = null;
 
     let config = {};
     let is_disconnect_called = false;
@@ -133,6 +135,14 @@ const BinarySocketBase = (() => {
             // Reset reconnect attempt counter on successful connection
             reconnect_attempt_count = 0;
 
+            // Keep-alive ping every 20 seconds to prevent idle timeout
+            if (ping_interval) clearInterval(ping_interval);
+            ping_interval = setInterval(() => {
+                if (isReady() && deriv_api) {
+                    deriv_api.send({ ping: 1 }).catch(() => {});
+                }
+            }, 20000);
+
             // v4: auth is embedded in the OTP WS URL — no separate authorize message.
             // Balance subscription serves as auth confirmation (handled in socket-general.js).
             const is_authenticated = configured_ws_url && configured_ws_url !== getPublicWSUrl();
@@ -180,6 +190,10 @@ const BinarySocketBase = (() => {
         });
 
         deriv_api.onClose().subscribe(() => {
+            if (ping_interval) {
+                clearInterval(ping_interval);
+                ping_interval = null;
+            }
             if (!is_switching_socket) {
                 config.wsEvent('close');
             } else {

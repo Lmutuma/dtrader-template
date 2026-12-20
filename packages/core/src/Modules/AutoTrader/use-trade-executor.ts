@@ -46,10 +46,17 @@ export const useTradeExecutor = () => {
                     ...(config.barrier !== undefined && { barrier: String(config.barrier) }),
                 };
 
+                const proposal_timeout = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    reject(new Error('Proposal timeout (15s)'));
+                }, 15000);
+
                 let settled = false;
                 WS.subscribeProposal(req, (response: any) => {
                     if (settled) return;
                     settled = true;
+                    clearTimeout(proposal_timeout);
                     if (response.error) {
                         reject(new Error(response.error.message || 'Proposal failed'));
                     } else if (response.proposal) {
