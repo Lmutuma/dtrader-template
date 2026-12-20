@@ -113,31 +113,24 @@ export const useAutoTraderEngine = () => {
             if (!running_ref.current) return;
 
             if (!trade_result) {
-                // Failed trade — log it and continue the loop (don't stop)
-                trades += 1;
-                set_trades_executed(trades);
-                set_last_trade_result('loss');
+                // Failed trade — log as 'failed' (not a real loss), don't count as loss
                 const failed_now = new Date();
-                const failed_idx = trades;
+                const failed_idx = trades + 1;
                 set_recent_trades(prev => {
                     const new_trade = {
                         index: failed_idx,
-                        result: 'loss' as const,
+                        result: 'failed' as any,
                         stake: config.stake,
-                        pnl: -config.stake,
+                        pnl: 0,
                         time: failed_now.toLocaleTimeString('en-GB', { hour12: false }),
                     };
                     return [new_trade, ...prev].slice(0, 5);
                 });
-                set_consecutive_losses(prev => {
-                    const next = prev + 1;
-                    if (next >= config.stop_after_loss) {
-                        stop_with_reason(`Stop after ${config.stop_after_loss} consecutive losses`);
-                    }
-                    return next;
-                });
-                // eslint-disable-next-line no-continue
-                continue;
+                // eslint-disable-next-line no-console
+                console.error('[AutoTrader] Trade failed:', trade_error);
+                // Stop the loop — failed trade means something is wrong with the connection
+                stop_with_reason(`Trade failed: ${trade_error || 'Unknown error'}`);
+                return;
             }
 
             const result: 'win' | 'loss' = trade_result.won ? 'win' : 'loss';
