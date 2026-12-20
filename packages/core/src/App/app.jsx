@@ -14,8 +14,8 @@ import WS from 'Services/ws-methods';
 
 import { FORM_ERROR_MESSAGES } from '../Constants/form-error-messages';
 
-import AppContent from './AppContent';
 import SectionNav from './Components/Layout/SectionNav/section-nav';
+import AppContent from './AppContent';
 
 import 'Sass/app.scss';
 import './Components/Layout/trade-sidebar-fix.scss';

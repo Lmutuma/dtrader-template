@@ -16,6 +16,7 @@ import {
 import { getInitialLanguage, localize } from '@deriv-com/translations';
 
 import { requestRestLogout, WS } from 'Services';
+
 import { fetchAccounts, fetchOTP } from '../Services/accounts-api';
 import { clearTokens, generateOAuthURL, getStoredToken } from '../Services/oauth';
 
@@ -326,6 +327,19 @@ export default class ClientStore extends BaseStore {
         if (getStoredToken()) {
             // Set is_logging_in to true while we wait for authorization
             this.setIsLoggingIn(true);
+
+            // Register reconnect handler — fetches fresh OTP on WS close
+            BinarySocket.setOnReconnect?.(async () => {
+                try {
+                    const active_loginid = localStorage.getItem('active_loginid');
+                    if (!active_loginid) return;
+                    const fresh_otp = await fetchOTP(active_loginid);
+                    BinarySocket.setWSUrl(fresh_otp);
+                    BinarySocket.closeAndOpenNewConnection();
+                } catch {
+                    /* ignore */
+                }
+            });
 
             // Step 5 of OAuth flow: fetch accounts → pick active account → get OTP WS URL.
             // The OTP URL embeds auth — once the socket opens and subscribes to balance,
