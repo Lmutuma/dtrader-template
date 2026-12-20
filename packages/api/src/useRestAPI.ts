@@ -8,10 +8,10 @@ const AUTH_INFO_KEY = 'auth_info';
 
 const getStoredToken = (): string | null => {
     try {
-        const info = JSON.parse(sessionStorage.getItem(AUTH_INFO_KEY) ?? 'null');
+        const info = JSON.parse(localStorage.getItem(AUTH_INFO_KEY) ?? 'null');
         if (!info) return null;
         if (info.expires_at && Date.now() >= info.expires_at) {
-            sessionStorage.removeItem(AUTH_INFO_KEY);
+            localStorage.removeItem(AUTH_INFO_KEY);
             return null;
         }
         return info.access_token ?? null;
