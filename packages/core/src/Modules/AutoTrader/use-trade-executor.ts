@@ -98,13 +98,15 @@ export const useTradeExecutor = () => {
                                 (window as any).__accu_fallback_timer = null;
                             }
                             if (settlement_resolve) {
+                                const raw_profit = Number(c.profit);
+                                const safe_profit = isNaN(raw_profit) ? -config.stake : raw_profit;
                                 settlement_resolve({
                                     contract_id: String(c.contract_id),
-                                    won: Number(c.profit) > 0,
-                                    profit: Number(c.profit),
-                                    payout: Number(c.payout),
-                                    entry_spot: Number(c.entry_spot),
-                                    entry_time: Number(c.date_start) * 1000,
+                                    won: safe_profit > 0,
+                                    profit: safe_profit,
+                                    payout: Number(c.payout) || 0,
+                                    entry_spot: Number(c.entry_spot) || 0,
+                                    entry_time: Number(c.date_start) * 1000 || 0,
                                     exit_time: c.date_expiry ? Number(c.date_expiry) * 1000 : undefined,
                                 });
                                 settlement_resolve = null;
@@ -141,11 +143,13 @@ export const useTradeExecutor = () => {
                         } else if (data.sell) {
                             const s = data.sell;
                             if (settlement_resolve) {
+                                const raw_profit = Number(s.profit);
+                                const safe_profit = isNaN(raw_profit) ? -config.stake : raw_profit;
                                 settlement_resolve({
                                     contract_id: String(s.contract_id),
-                                    won: Number(s.profit) > 0,
-                                    profit: Number(s.profit),
-                                    payout: Number(s.sold_for),
+                                    won: safe_profit > 0,
+                                    profit: safe_profit,
+                                    payout: Number(s.sold_for) || 0,
                                     entry_spot: 0,
                                     entry_time: 0,
                                     exit_time: Date.now(),
