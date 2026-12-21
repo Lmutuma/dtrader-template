@@ -124,6 +124,7 @@ export const useTradeExecutor = () => {
                     _orig_resolve(p);
                 };
                 const is_accumulator = config.contract_type === 'ACCU';
+                const needs_barrier = !is_accumulator && config.barrier !== undefined;
                 ws_send(ws, {
                     proposal: 1,
                     amount: config.stake,
@@ -134,7 +135,7 @@ export const useTradeExecutor = () => {
                     ...(is_accumulator
                         ? { growth_rate: config.growth_rate ?? 0.03 }
                         : { duration: config.duration, duration_unit: config.duration_unit }),
-                    ...(config.barrier !== undefined && { barrier: String(config.barrier) }),
+                    ...(needs_barrier && { barrier: String(config.barrier) }),
                 });
             });
 
