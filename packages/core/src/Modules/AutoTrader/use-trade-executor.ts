@@ -92,6 +92,11 @@ export const useTradeExecutor = () => {
                     } else if (data.msg_type === 'proposal_open_contract' && data.proposal_open_contract) {
                         const c = data.proposal_open_contract;
                         if (String(c.is_sold) === 'true' || c.is_sold === 1 || c.is_sold === true) {
+                            // Cancel any sell fallback timer
+                            if ((window as any).__accu_fallback_timer) {
+                                clearTimeout((window as any).__accu_fallback_timer);
+                                (window as any).__accu_fallback_timer = null;
+                            }
                             if (settlement_resolve) {
                                 settlement_resolve({
                                     contract_id: String(c.contract_id),
@@ -101,6 +106,49 @@ export const useTradeExecutor = () => {
                                     entry_spot: Number(c.entry_spot),
                                     entry_time: Number(c.date_start) * 1000,
                                     exit_time: c.date_expiry ? Number(c.date_expiry) * 1000 : undefined,
+                                });
+                                settlement_resolve = null;
+                                settlement_reject = null;
+                            }
+                        }
+                    } else if (data.msg_type === 'sell') {
+                        // ACCU sell response — success OR error
+                        if (data.error) {
+                            // Sell failed — contract already settled (barrier hit)
+                            // The proposal_open_contract is_sold message should have the real result
+                            // Wait a short moment, then resolve as loss if nothing came
+                            if (settlement_resolve) {
+                                // Don't resolve immediately — the is_sold message may arrive
+                                // Set a fallback timer
+                                const fallback_timer = setTimeout(() => {
+                                    if (settlement_resolve) {
+                                        settlement_resolve({
+                                            contract_id: String(contract_id),
+                                            won: false,
+                                            profit: -config.stake,
+                                            payout: 0,
+                                            entry_spot: 0,
+                                            entry_time: 0,
+                                            exit_time: Date.now(),
+                                        });
+                                        settlement_resolve = null;
+                                        settlement_reject = null;
+                                    }
+                                }, 3000);
+                                // Store the timer to cancel if is_sold arrives first
+                                (window as any).__accu_fallback_timer = fallback_timer;
+                            }
+                        } else if (data.sell) {
+                            const s = data.sell;
+                            if (settlement_resolve) {
+                                settlement_resolve({
+                                    contract_id: String(s.contract_id),
+                                    won: Number(s.profit) > 0,
+                                    profit: Number(s.profit),
+                                    payout: Number(s.sold_for),
+                                    entry_spot: 0,
+                                    entry_time: 0,
+                                    exit_time: Date.now(),
                                 });
                                 settlement_resolve = null;
                                 settlement_reject = null;
@@ -161,13 +209,38 @@ export const useTradeExecutor = () => {
             const contract_id = buy?.contract_id;
             if (!contract_id) throw new Error('No contract_id');
 
-            // 3a. For ACCU — sell after 10 seconds (no fixed duration)
+            // 3a. For ACCU — wait for profit target or timeout, then sell
             if (config.contract_type === 'ACCU') {
-                await new Promise(resolve => setTimeout(resolve, 10000));
-                ws_send(ws, {
-                    sell: contract_id,
-                    price: 0, // sell at market
-                });
+                // Wait up to 30 seconds, polling profit — sell when profit >= target
+                const accu_target = Math.max(config.stake * 0.2, 0.5); // 20% profit target
+                const accu_max_wait = 30000;
+                const start_time = Date.now();
+                let accu_settled = false;
+
+                // Listen for ACCU proposal_open_contract (auto-settle on barrier)
+                const accu_auto_handler = (event: MessageEvent) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.msg_type === 'proposal_open_contract' && data.proposal_open_contract) {
+                            const c = data.proposal_open_contract;
+                            if (String(c.contract_id) === String(contract_id) && (c.is_sold || c.is_sold === true)) {
+                                accu_settled = true;
+                                ws.removeEventListener('message', accu_auto_handler);
+                            }
+                        }
+                    } catch {
+                        /* ignore */
+                    }
+                };
+                ws.addEventListener('message', accu_auto_handler);
+
+                while (!accu_settled && Date.now() - start_time < accu_max_wait) {
+                    // eslint-disable-next-line no-await-in-loop
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    if (accu_settled) break;
+                    // Send sell — Deriv will fill if profit target met, else reject
+                    ws_send(ws, { sell: contract_id, price: accu_target });
+                }
             }
 
             // 3b. Settlement — listen for proposal_open_contract with is_sold
