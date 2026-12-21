@@ -131,7 +131,11 @@ export const loadCards = (): TSignalForgeCard[] => {
         if (!raw) return DEFAULT_CARDS;
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_CARDS;
-        return parsed;
+        // Backfill barrier if undefined (older cards may be missing it)
+        return parsed.map((card: TSignalForgeCard) => ({
+            ...card,
+            barrier: card.barrier ?? 5,
+        }));
     } catch {
         return DEFAULT_CARDS;
     }

@@ -180,7 +180,7 @@ export const useSignalForgeEngine = (
             symbol: card.symbol,
             contract_type,
             stake,
-            barrier: needs_barrier ? card.barrier : undefined,
+            barrier: needs_barrier ? (card.barrier ?? 5) : undefined,
         });
 
         place_trade({
@@ -189,7 +189,7 @@ export const useSignalForgeEngine = (
             stake,
             duration: card.ticks,
             duration_unit: 't',
-            barrier: needs_barrier ? card.barrier : undefined,
+            barrier: needs_barrier ? (card.barrier ?? 5) : undefined,
         })
             .then(result => {
                 if (!result) {
