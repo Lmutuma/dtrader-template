@@ -209,15 +209,26 @@ export const useTradeExecutor = () => {
             const contract_id = buy?.contract_id;
             if (!contract_id) throw new Error('No contract_id');
 
-            // 3a. For ACCU — wait for profit target or timeout, then sell
+            // 3a. Create settlement promise FIRST — so settlement_resolve is set
+            //     before any proposal_open_contract is_sold message can arrive
+            const settlement_promise = new Promise<TTradeResult>((resolve, reject) => {
+                settlement_resolve = resolve;
+                settlement_reject = reject;
+                const timer = setTimeout(() => reject(new Error('Settlement timeout (120s)')), 120000);
+                const _orig_resolve = resolve;
+                settlement_resolve = (r: TTradeResult) => {
+                    clearTimeout(timer);
+                    _orig_resolve(r);
+                };
+            });
+
+            // 3b. For ACCU — profit-target sell loop (runs while settlement is pending)
             if (config.contract_type === 'ACCU') {
-                // Wait up to 30 seconds, polling profit — sell when profit >= target
                 const accu_target = Math.max(config.stake * 0.2, 0.5); // 20% profit target
                 const accu_max_wait = 30000;
                 const start_time = Date.now();
                 let accu_settled = false;
 
-                // Listen for ACCU proposal_open_contract (auto-settle on barrier)
                 const accu_auto_handler = (event: MessageEvent) => {
                     try {
                         const data = JSON.parse(event.data);
@@ -238,22 +249,12 @@ export const useTradeExecutor = () => {
                     // eslint-disable-next-line no-await-in-loop
                     await new Promise(resolve => setTimeout(resolve, 1000));
                     if (accu_settled) break;
-                    // Send sell — Deriv will fill if profit target met, else reject
                     ws_send(ws, { sell: contract_id, price: accu_target });
                 }
             }
 
-            // 3b. Settlement — listen for proposal_open_contract with is_sold
-            const result: TTradeResult = await new Promise((resolve, reject) => {
-                settlement_resolve = resolve;
-                settlement_reject = reject;
-                const timer = setTimeout(() => reject(new Error('Settlement timeout (120s)')), 120000);
-                const _orig_resolve = resolve;
-                settlement_resolve = (r: TTradeResult) => {
-                    clearTimeout(timer);
-                    _orig_resolve(r);
-                };
-            });
+            // 3c. Await the settlement (resolved by is_sold or sell response)
+            const result: TTradeResult = await settlement_promise;
 
             set_last_result(result);
             return result;
