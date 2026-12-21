@@ -35,51 +35,11 @@ const AutoTrader = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const [active_tab, set_active_tab] = React.useState<'auto' | 'ai'>(() => {
-        const params = new URLSearchParams(location.search);
-        return params.get('tab') === 'ai' ? 'ai' : 'auto';
-    });
-
     const is_running = state.status === 'running';
     const is_stopped = state.status === 'stopped';
 
-    if (active_tab === 'ai') {
-        return (
-            <div className='etb-auto'>
-                <div className='etb-auto__sub-tabs'>
-                    <button
-                        className='etb-auto__sub-tab'
-                        onClick={() => {
-                            set_active_tab('auto');
-                            history.replace('/auto-trader');
-                        }}
-                    >
-                        Auto-Trader
-                    </button>
-                    <button className='etb-auto__sub-tab etb-auto__sub-tab--active'>AI Analysis</button>
-                    <button className='etb-auto__sub-tab' onClick={() => history.push(routes.trade)}>
-                        ← Back to Trade
-                    </button>
-                </div>
-                <AIAnalysis />
-            </div>
-        );
-    }
-
     return (
         <div className='etb-auto'>
-            <div className='etb-auto__sub-tabs'>
-                <button className='etb-auto__sub-tab etb-auto__sub-tab--active'>Auto-Trader</button>
-                <button
-                    className='etb-auto__sub-tab'
-                    onClick={() => {
-                        set_active_tab('ai');
-                        history.replace('/auto-trader?tab=ai');
-                    }}
-                >
-                    AI Analysis
-                </button>
-            </div>
             {/* HERO BAR */}
             <div className='etb-auto__hero-bar'>
                 <div className='etb-auto__hero-left'>
@@ -223,6 +183,11 @@ const AutoTrader = () => {
             <div className='etb-auto__disclaimer'>
                 Automated trading involves risk. This is a simulation mode — no real trades are placed until you log in
                 to a Deriv account. Always test strategies on a demo account first.
+            </div>
+
+            {/* AI ANALYSIS — best market scanner */}
+            <div className='etb-auto__ai-section'>
+                <AIAnalysis />
             </div>
         </div>
     );

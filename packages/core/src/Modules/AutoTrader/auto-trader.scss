@@ -835,3 +835,123 @@
         border-bottom: 2px solid #3b82f6;
     }
 }
+
+/* AI Analysis section below Auto-Trader */
+.etb-auto__ai-section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* ==========================================================================
+   COMPACT CARDS — smaller size, bigger font
+   ========================================================================== */
+.etb-auto-settings__field {
+    margin-bottom: 14px;
+}
+
+.etb-auto-settings__field-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.etb-auto-settings__field input,
+.etb-auto-settings__field select,
+.etb-auto-settings__select {
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    height: auto;
+    min-height: 48px;
+}
+
+/* The panels (CONFIGURATION / STATUS cards) — smaller, less empty space */
+.etb-auto__grid {
+    gap: 16px;
+    align-items: start;
+}
+
+.etb-auto__card {
+    padding: 20px 24px;
+    min-height: auto;
+}
+
+.etb-auto__card-header {
+    margin-bottom: 16px;
+}
+
+.etb-auto__card-label {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+/* Status values — bigger, clearer */
+.etb-auto__status-row {
+    padding: 10px 0;
+}
+
+.etb-auto__status-label {
+    font-size: 0.95rem;
+}
+
+.etb-auto__status-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   COMPACT CARDS — smaller size, bigger font
+   ========================================================================== */
+.etb-auto-settings__field {
+    margin-bottom: 14px;
+}
+
+.etb-auto-settings__field-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.etb-auto-settings__field input,
+.etb-auto-settings__field select,
+.etb-auto-settings__select {
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    height: auto;
+    min-height: 48px;
+}
+
+.etb-auto__grid {
+    gap: 16px;
+    align-items: start;
+}
+
+.etb-auto__card {
+    padding: 20px 24px;
+    min-height: auto;
+}
+
+.etb-auto__card-header {
+    margin-bottom: 16px;
+}
+
+.etb-auto__card-label {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+.etb-auto__status-row {
+    padding: 10px 0;
+}
+
+.etb-auto__status-label {
+    font-size: 0.95rem;
+}
+
+.etb-auto__status-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
