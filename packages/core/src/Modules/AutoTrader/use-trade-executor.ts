@@ -9,6 +9,7 @@ export type TTradeConfig = {
     duration: number;
     duration_unit: 't' | 's' | 'm';
     barrier?: number | string;
+    growth_rate?: number;
 };
 
 export type TTradeResult = {
@@ -122,6 +123,7 @@ export const useTradeExecutor = () => {
                     clearTimeout(timer);
                     _orig_resolve(p);
                 };
+                const is_accumulator = config.contract_type === 'ACCU';
                 ws_send(ws, {
                     proposal: 1,
                     amount: config.stake,
@@ -129,8 +131,9 @@ export const useTradeExecutor = () => {
                     contract_type: config.contract_type,
                     currency: 'USD',
                     underlying_symbol: config.symbol,
-                    duration: config.duration,
-                    duration_unit: config.duration_unit,
+                    ...(is_accumulator
+                        ? { growth_rate: config.growth_rate ?? 0.03 }
+                        : { duration: config.duration, duration_unit: config.duration_unit }),
                     ...(config.barrier !== undefined && { barrier: String(config.barrier) }),
                 });
             });

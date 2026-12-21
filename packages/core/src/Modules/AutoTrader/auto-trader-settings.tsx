@@ -13,6 +13,7 @@ export type TAutoTraderConfig = {
     duration: number;
     barrier: number;
     symbol: string;
+    growth_rate: number;
 };
 
 const SYMBOL_OPTIONS = [
@@ -84,6 +85,7 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
                         <option value='DIGITODD'>{localize('Odd')}</option>
                         <option value='DIGITMATCH'>{localize('Matches')}</option>
                         <option value='DIGITDIFF'>{localize('Differs')}</option>
+                        <option value='ACCU'>{localize('Accumulators')}</option>
                     </select>
                 </div>
                 <div className='etb-auto-settings__field'>

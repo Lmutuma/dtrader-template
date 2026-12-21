@@ -37,6 +37,7 @@ const DEFAULT_CONFIG: TAutoTraderConfig = {
     duration: 5,
     barrier: 5,
     symbol: '',
+    growth_rate: 0.03,
 };
 
 export const useAutoTraderEngine = () => {
@@ -103,14 +104,16 @@ export const useAutoTraderEngine = () => {
                 return;
             }
 
+            const BARRIER_CONTRACTS = ['DIGITOVER', 'DIGITUNDER', 'DIGITMATCH', 'DIGITDIFF'];
             // eslint-disable-next-line no-await-in-loop
             const trade_result = await place_trade({
                 symbol: config.symbol || (window as any).__deriv_current_symbol || 'R_100',
                 contract_type: config.contract_type,
-                barrier: config.barrier,
+                barrier: BARRIER_CONTRACTS.includes(config.contract_type) ? config.barrier : undefined,
                 stake: config.stake,
                 duration: config.duration,
                 duration_unit: 't',
+                growth_rate: config.growth_rate,
             });
 
             if (!running_ref.current) return;
