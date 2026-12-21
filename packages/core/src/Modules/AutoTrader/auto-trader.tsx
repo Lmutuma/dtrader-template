@@ -20,6 +20,21 @@ const AutoTrader = () => {
     const location = useLocation();
     const { state, start, stop } = useAutoTraderEngine();
 
+    // Apply AI recommendation from the AI Analysis tab (localStorage bridge)
+    React.useEffect(() => {
+        const ai_symbol = localStorage.getItem('autotrader_ai_symbol');
+        const ai_contract = localStorage.getItem('autotrader_ai_contract_type');
+        if (ai_symbol) {
+            state.set_config({ symbol: ai_symbol });
+            localStorage.removeItem('autotrader_ai_symbol');
+        }
+        if (ai_contract) {
+            state.set_config({ contract_type: ai_contract });
+            localStorage.removeItem('autotrader_ai_contract_type');
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     const [active_tab, set_active_tab] = React.useState<'auto' | 'ai'>(() => {
         const params = new URLSearchParams(location.search);
         return params.get('tab') === 'ai' ? 'ai' : 'auto';

@@ -12,7 +12,21 @@ export type TAutoTraderConfig = {
     contract_type: string;
     duration: number;
     barrier: number;
+    symbol: string;
 };
+
+const SYMBOL_OPTIONS = [
+    { code: 'R_10', name: 'Volatility 10' },
+    { code: 'R_25', name: 'Volatility 25' },
+    { code: 'R_50', name: 'Volatility 50' },
+    { code: 'R_75', name: 'Volatility 75' },
+    { code: 'R_100', name: 'Volatility 100' },
+    { code: '1HZ10V', name: 'Volatility 10 (1s)' },
+    { code: '1HZ25V', name: 'Volatility 25 (1s)' },
+    { code: '1HZ50V', name: 'Volatility 50 (1s)' },
+    { code: '1HZ75V', name: 'Volatility 75 (1s)' },
+    { code: '1HZ100V', name: 'Volatility 100 (1s)' },
+];
 
 type TProps = {
     config: TAutoTraderConfig;
@@ -82,6 +96,22 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
                         min='0'
                         max='9'
                     />
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Market')}</label>
+                    <select
+                        className='etb-auto-settings__select'
+                        value={config.symbol}
+                        onChange={e => on_change({ symbol: e.target.value })}
+                        disabled={disabled}
+                    >
+                        <option value=''>{localize('Use trade screen symbol')}</option>
+                        {SYMBOL_OPTIONS.map(opt => (
+                            <option key={opt.code} value={opt.code}>
+                                {opt.name}
+                            </option>
+                        ))}
+                    </select>
                 </div>
             </div>
 

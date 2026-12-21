@@ -4,9 +4,9 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import { Button } from '@deriv/components';
 import {
+    StandaloneChartCandlestickRegularIcon,
     StandaloneChartLineUpDownRegularIcon,
     StandaloneChevronLeftRegularIcon,
-    StandaloneChartCandlestickRegularIcon,
 } from '@deriv/quill-icons';
 import { routes } from '@deriv/shared';
 import { localize } from '@deriv-com/translations';

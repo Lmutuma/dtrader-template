@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { analyze } from './indicators';
 import { useTicks } from './use-ticks';
 
