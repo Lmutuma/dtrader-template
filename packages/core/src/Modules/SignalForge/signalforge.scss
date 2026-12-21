@@ -261,3 +261,107 @@
         font-weight: 600;
     }
 }
+
+/* SignalForge engine — trade log */
+.sf-card__log {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(8, 13, 26, 0.6);
+    border-radius: 8px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.sf-card__log-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 0.85rem;
+}
+
+.sf-card__log-label {
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.sf-card__log-value {
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+}
+
+.sf-card__log-value--win {
+    color: #10b981;
+}
+
+.sf-card__log-value--loss {
+    color: #ef4444;
+}
+
+.sf-card__error {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: #ef4444;
+}
+
+
+/* ==========================================================================
+   CARD FONTS — match "Scan Now" button size (1rem)
+   ========================================================================== */
+.sf-card {
+    font-size: 1rem;
+}
+
+.sf-card__title {
+    font-size: 1.05rem;
+}
+
+.sf-card__row label {
+    font-size: 1rem;
+}
+
+.sf-card__row input,
+.sf-card__row select {
+    font-size: 1rem;
+    padding: 8px 12px;
+    min-height: 36px;
+}
+
+.sf-card__conditions-title {
+    font-size: 1rem;
+}
+
+.sf-card__condition span,
+.sf-card__condition input,
+.sf-card__condition select {
+    font-size: 1rem;
+}
+
+.sf-card__condition input {
+    padding: 6px 10px;
+    min-height: 32px;
+}
+
+.sf-card__status {
+    font-size: 1rem;
+}
+
+.sf-card__run {
+    font-size: 1rem;
+    padding: 10px 20px;
+}
+
+.sf-card__log-label,
+.sf-card__log-value {
+    font-size: 1rem;
+}
+
+.sf-card__error {
+    font-size: 1rem;
+}

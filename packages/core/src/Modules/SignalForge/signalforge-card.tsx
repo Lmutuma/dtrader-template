@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { useSignalForgeEngine } from './signalforge-engine';
 import type { TCondition, TSignalForgeCard } from './signalforge-store';
 
 type TProps = {
@@ -9,6 +10,8 @@ type TProps = {
 };
 
 const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
+    const engine = useSignalForgeEngine(card, patch => onUpdate({ ...card, ...patch }));
+
     const updateField = <K extends keyof TSignalForgeCard>(key: K, value: TSignalForgeCard[K]) => {
         onUpdate({ ...card, [key]: value });
     };
@@ -16,6 +19,10 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
     const updateCondition = (cond_id: string, patch: Partial<TCondition>) => {
         const next_conditions = card.conditions.map(c => (c.id === cond_id ? { ...c, ...patch } : c));
         onUpdate({ ...card, conditions: next_conditions });
+    };
+
+    const toggle_running = () => {
+        updateField('running', !card.running);
     };
 
     return (
@@ -29,6 +36,7 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                         className='sf-card__title'
                         value={card.title}
                         onChange={e => updateField('title', e.target.value)}
+                        disabled={card.running}
                     />
                 </div>
                 <div className='sf-card__actions'>
@@ -40,7 +48,13 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                     >
                         ★
                     </button>
-                    <button className='sf-card__delete' onClick={() => onDelete(card.id)} title='Delete' type='button'>
+                    <button
+                        className='sf-card__delete'
+                        onClick={() => onDelete(card.id)}
+                        title='Delete'
+                        type='button'
+                        disabled={card.running}
+                    >
                         ×
                     </button>
                 </div>
@@ -49,7 +63,11 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
             <div className='sf-card__body'>
                 <div className='sf-card__row'>
                     <label>Symbol</label>
-                    <input value={card.symbol} onChange={e => updateField('symbol', e.target.value)} />
+                    <input
+                        value={card.symbol}
+                        onChange={e => updateField('symbol', e.target.value)}
+                        disabled={card.running}
+                    />
                 </div>
                 <div className='sf-card__row'>
                     <label>Ticks</label>
@@ -57,6 +75,7 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                         type='number'
                         value={card.ticks}
                         onChange={e => updateField('ticks', Number(e.target.value))}
+                        disabled={card.running}
                     />
                 </div>
                 <div className='sf-card__row'>
@@ -66,6 +85,7 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                         step='0.1'
                         value={card.stake}
                         onChange={e => updateField('stake', Number(e.target.value))}
+                        disabled={card.running}
                     />
                 </div>
                 <div className='sf-card__row'>
@@ -74,6 +94,7 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                         type='number'
                         value={card.barrier}
                         onChange={e => updateField('barrier', Number(e.target.value))}
+                        disabled={card.running}
                     />
                 </div>
             </div>
@@ -87,15 +108,18 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                             type='number'
                             value={cond.lookback}
                             onChange={e => updateCondition(cond.id, { lookback: Number(e.target.value) })}
+                            disabled={card.running}
                         />
                         <span>ticks have</span>
                         <input
                             value={cond.pattern}
                             onChange={e => updateCondition(cond.id, { pattern: e.target.value })}
+                            disabled={card.running}
                         />
                         <select
                             value={cond.operator}
                             onChange={e => updateCondition(cond.id, { operator: e.target.value })}
+                            disabled={card.running}
                         >
                             <option value='≥'>≥</option>
                             <option value='≤'>≤</option>
@@ -107,9 +131,14 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
                             type='number'
                             value={cond.percent}
                             onChange={e => updateCondition(cond.id, { percent: Number(e.target.value) })}
+                            disabled={card.running}
                         />
                         <span>% → trade</span>
-                        <select value={cond.trade} onChange={e => updateCondition(cond.id, { trade: e.target.value })}>
+                        <select
+                            value={cond.trade}
+                            onChange={e => updateCondition(cond.id, { trade: e.target.value })}
+                            disabled={card.running}
+                        >
                             <option>Even</option>
                             <option>Odd</option>
                             <option>Over</option>
@@ -126,13 +155,44 @@ const SignalForgeCard = ({ card, onUpdate, onDelete }: TProps) => {
             <div className='sf-card__footer'>
                 <button
                     className={`sf-card__run ${card.running ? 'sf-card__run--active' : ''}`}
-                    onClick={() => updateField('running', !card.running)}
+                    onClick={toggle_running}
                     type='button'
                 >
                     {card.running ? '■ STOP' : '▶ START'}
                 </button>
                 <span className='sf-card__status'>{card.running ? 'RUNNING' : 'IDLE'}</span>
             </div>
+
+            {/* TRADE LOG — engine state */}
+            {engine.trades_count > 0 && (
+                <div className='sf-card__log'>
+                    <div className='sf-card__log-row'>
+                        <span className='sf-card__log-label'>Trades</span>
+                        <span className='sf-card__log-value'>{engine.trades_count}</span>
+                    </div>
+                    <div className='sf-card__log-row'>
+                        <span className='sf-card__log-label'>Total P&L</span>
+                        <span
+                            className={`sf-card__log-value ${
+                                engine.total_pnl >= 0 ? 'sf-card__log-value--win' : 'sf-card__log-value--loss'
+                            }`}
+                        >
+                            {engine.total_pnl >= 0 ? '+' : ''}${engine.total_pnl.toFixed(2)}
+                        </span>
+                    </div>
+                    {engine.last_trade && (
+                        <div className='sf-card__log-row'>
+                            <span className='sf-card__log-label'>Last trade</span>
+                            <span className={`sf-card__log-value sf-card__log-value--${engine.last_trade.result}`}>
+                                {engine.last_trade.result.toUpperCase()} · {engine.last_trade.pnl >= 0 ? '+' : ''}$
+                                {engine.last_trade.pnl.toFixed(2)}
+                            </span>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {engine.last_error && <div className='sf-card__error'>{engine.last_error}</div>}
         </div>
     );
 };
