@@ -1132,7 +1132,8 @@
     width: 100vh;
     height: 100vw;
     transform: translate(-50%, -50%) rotate(90deg);
-    background-image: url('./assets/circuit-bg.jpg');
+    /* background-image removed — AI Analysis uses Auto-Trader background */
+    /* background-image: url('./assets/circuit-bg.jpg'); */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
