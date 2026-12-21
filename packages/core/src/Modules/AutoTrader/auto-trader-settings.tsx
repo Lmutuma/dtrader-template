@@ -11,6 +11,7 @@ export type TAutoTraderConfig = {
     take_profit: number;
     contract_type: string;
     duration: number;
+    barrier: number;
 };
 
 type TProps = {
@@ -67,7 +68,20 @@ const AutoTraderSettings = ({ config, disabled, on_change }: TProps) => {
                         <option value='DIGITUNDER'>{localize('Under')}</option>
                         <option value='DIGITEVEN'>{localize('Even')}</option>
                         <option value='DIGITODD'>{localize('Odd')}</option>
+                        <option value='DIGITMATCH'>{localize('Matches')}</option>
+                        <option value='DIGITDIFF'>{localize('Differs')}</option>
                     </select>
+                </div>
+                <div className='etb-auto-settings__field'>
+                    <label className='etb-auto-settings__field-label'>{localize('Barrier (digit 0-9)')}</label>
+                    <Input
+                        type='number'
+                        value={String(config.barrier ?? 5)}
+                        onChange={handle_numeric('barrier')}
+                        disabled={disabled}
+                        min='0'
+                        max='9'
+                    />
                 </div>
             </div>
 

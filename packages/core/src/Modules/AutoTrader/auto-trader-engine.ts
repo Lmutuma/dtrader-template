@@ -35,6 +35,7 @@ const DEFAULT_CONFIG: TAutoTraderConfig = {
     take_profit: 20,
     contract_type: 'CALL',
     duration: 5,
+    barrier: 5,
 };
 
 export const useAutoTraderEngine = () => {
@@ -105,6 +106,7 @@ export const useAutoTraderEngine = () => {
             const trade_result = await place_trade({
                 symbol: (window as any).__deriv_current_symbol || 'R_100',
                 contract_type: config.contract_type,
+                barrier: config.barrier,
                 stake: config.stake,
                 duration: config.duration,
                 duration_unit: 't',
