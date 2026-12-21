@@ -702,10 +702,12 @@
 .etb-auto__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 20px;
     align-items: stretch;
-    max-width: 1200px;
+    max-width: 1600px;
+    width: calc(100% - 48px);
     margin: 0 auto;
+    padding: 0;
 }
 
 .etb-auto__card {
