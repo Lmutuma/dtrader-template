@@ -39,11 +39,11 @@
         content: '';
         position: fixed;
         inset: 0;
-        background-image: url('./assets/circuit-bg-auto.jpg');
+        background-image: url('./assets/circuit.jpg');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        opacity: 0.5;
+        opacity: 0.3;
         pointer-events: none;
         z-index: -1;
         filter: brightness(1.3) contrast(1.1);
@@ -332,7 +332,7 @@
     }
 
     &:disabled {
-        opacity: 0.5;
+        opacity: 0.3;
         cursor: not-allowed;
     }
 }
@@ -654,7 +654,7 @@
         transform: scale(1);
     }
     50% {
-        opacity: 0.5;
+        opacity: 0.3;
         transform: scale(1.3);
     }
 }
@@ -843,115 +843,125 @@
     border-top: 1px solid rgba(59, 130, 246, 0.2);
 }
 
+
+
 /* ==========================================================================
-   COMPACT CARDS — smaller size, bigger font
+   BALANCED CARDS — equal height, bigger readable font
    ========================================================================== */
-.etb-auto-settings__field {
-    margin-bottom: 14px;
-}
-
-.etb-auto-settings__field-label {
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.etb-auto-settings__field input,
-.etb-auto-settings__field select,
-.etb-auto-settings__select {
-    padding: 12px 16px;
-    font-size: 1.1rem;
-    height: auto;
-    min-height: 48px;
-}
-
-/* The panels (CONFIGURATION / STATUS cards) — smaller, less empty space */
 .etb-auto__grid {
-    gap: 16px;
-    align-items: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
 }
 
 .etb-auto__card {
-    padding: 20px 24px;
-    min-height: auto;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(59, 130, 246, 0.22);
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
 }
 
-.etb-auto__card-header {
+/* Settings fields — bigger labels + inputs */
+.etb-auto-settings__field {
     margin-bottom: 16px;
 }
 
-.etb-auto__card-label {
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-}
-
-/* Status values — bigger, clearer */
-.etb-auto__status-row {
-    padding: 10px 0;
-}
-
-.etb-auto__status-label {
-    font-size: 0.95rem;
-}
-
-.etb-auto__status-value {
-    font-size: 1.05rem;
-    font-weight: 600;
-}
-
-/* ==========================================================================
-   COMPACT CARDS — smaller size, bigger font
-   ========================================================================== */
-.etb-auto-settings__field {
-    margin-bottom: 14px;
-}
-
 .etb-auto-settings__field-label {
-    font-size: 1rem;
+    font-size: 1.05rem;
     color: rgba(255, 255, 255, 0.85);
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
     display: block;
+    letter-spacing: 0.02em;
 }
 
 .etb-auto-settings__field input,
 .etb-auto-settings__field select,
 .etb-auto-settings__select {
-    padding: 12px 16px;
-    font-size: 1.1rem;
+    padding: 13px 16px;
+    font-size: 1.15rem;
     height: auto;
-    min-height: 48px;
+    min-height: 52px;
+    border-radius: 8px;
+    background: rgba(8, 13, 26, 0.8);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #fff;
 }
 
-.etb-auto__grid {
-    gap: 16px;
-    align-items: start;
+.etb-auto-settings__field input:focus,
+.etb-auto-settings__field select:focus {
+    border-color: #3b82f6;
+    outline: none;
 }
 
-.etb-auto__card {
-    padding: 20px 24px;
-    min-height: auto;
-}
-
-.etb-auto__card-header {
-    margin-bottom: 16px;
-}
-
-.etb-auto__card-label {
+/* Status panel — bigger labels + values */
+.etb-auto__status-label,
+.etb-auto__status-row .etb-auto__status-label {
     font-size: 1rem;
-    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.etb-auto__status-value,
+.etb-auto__status-row .etb-auto__status-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.etb-auto__status-pnl,
+.etb-auto__pnl-value {
+    font-size: 2.4rem;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
 }
 
 .etb-auto__status-row {
-    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.etb-auto__status-label {
-    font-size: 0.95rem;
+.etb-auto__status-row:last-child {
+    border-bottom: none;
 }
 
-.etb-auto__status-value {
+/* Card header labels — bigger */
+.etb-auto__card-label {
     font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.etb-auto__card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.etb-auto__card-badge {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .etb-auto__grid {
+        grid-template-columns: 1fr;
+    }
 }
