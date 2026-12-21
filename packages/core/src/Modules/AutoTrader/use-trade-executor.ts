@@ -161,7 +161,16 @@ export const useTradeExecutor = () => {
             const contract_id = buy?.contract_id;
             if (!contract_id) throw new Error('No contract_id');
 
-            // 3. Settlement — listen for proposal_open_contract with is_sold
+            // 3a. For ACCU — sell after 10 seconds (no fixed duration)
+            if (config.contract_type === 'ACCU') {
+                await new Promise(resolve => setTimeout(resolve, 10000));
+                ws_send(ws, {
+                    sell: contract_id,
+                    price: 0, // sell at market
+                });
+            }
+
+            // 3b. Settlement — listen for proposal_open_contract with is_sold
             const result: TTradeResult = await new Promise((resolve, reject) => {
                 settlement_resolve = resolve;
                 settlement_reject = reject;
