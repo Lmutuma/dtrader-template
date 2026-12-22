@@ -215,3 +215,164 @@ body:not(.sf-landing) .derivatives-trader {
         padding-top: 60px !important;
     }
 }
+
+
+/* ==========================================================================
+   NAV — bigger, shouting tabs
+   ========================================================================== */
+.sf-section-nav {
+    height: 84px !important;
+}
+
+.sf-section-nav__inner {
+    gap: 12px !important;
+    max-width: 1400px;
+}
+
+.sf-section-nav__tab {
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    padding: 0 36px !important;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.35) !important;
+}
+
+.sf-section-nav__tab--active {
+    text-shadow:
+        0 0 18px rgba(59, 130, 246, 0.9),
+        0 0 6px rgba(59, 130, 246, 0.7) !important;
+}
+
+.sf-section-nav__icon {
+    font-size: 1.6rem !important;
+}
+
+@media (max-width: 900px) {
+    .sf-section-nav {
+        height: 64px !important;
+    }
+    .sf-section-nav__tab {
+        font-size: 1.05rem !important;
+        padding: 0 16px !important;
+    }
+    .sf-section-nav__icon {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* Update content offset to match new nav height */
+body:not(.sf-landing) .app-contents,
+body:not(.sf-landing) .app-shell,
+body:not(.sf-landing) .derivatives-trader {
+    padding-top: 84px !important;
+}
+
+@media (max-width: 900px) {
+    body:not(.sf-landing) .app-contents,
+    body:not(.sf-landing) .app-shell,
+    body:not(.sf-landing) .derivatives-trader {
+        padding-top: 64px !important;
+    }
+}
+
+
+/* ==========================================================================
+   LOGOUT BUTTON — bigger, red, shouting
+   ========================================================================== */
+.sf-section-nav__logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    padding: 0 32px;
+    height: 100%;
+    background: rgba(239, 68, 68, 0.12) !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+    border-left: 3px solid #ef4444 !important;
+    color: #ef4444 !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.sf-section-nav__logout:hover {
+    background: rgba(239, 68, 68, 0.25) !important;
+    color: #fff !important;
+    text-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+}
+
+.sf-section-nav__logout-icon {
+    font-size: 1.3rem !important;
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6));
+}
+
+.sf-section-nav__logout-label {
+    letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+    .sf-section-nav__logout {
+        padding: 0 16px;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ==========================================================================
+   BRANDED LOADER — replaces Deriv skeleton
+   ========================================================================== */
+.sf-branded-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    gap: 20px;
+    background: #080d1a;
+    color: #fff;
+}
+
+.sf-branded-loader__spinner {
+    width: 56px;
+    height: 56px;
+    border: 4px solid rgba(59, 130, 246, 0.2);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: sf-spin 1s linear infinite;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+@keyframes sf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.sf-branded-loader__text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #3b82f6;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+    animation: sf-pulse 2s ease-in-out infinite;
+}
+
+.sf-branded-loader__subtext {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@keyframes sf-pulse {
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
