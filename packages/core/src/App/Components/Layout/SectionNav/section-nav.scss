@@ -261,10 +261,23 @@ body:not(.sf-landing) .derivatives-trader {
 }
 
 /* Update content offset to match new nav height */
+/* Precise nav offset — only the nav height, no extra gap */
 body:not(.sf-landing) .app-contents,
-body:not(.sf-landing) .app-shell,
+body:not(.sf-landing) .app-shell {
+    padding-top: 60px !important;
+}
+
+/* The derivatives-trader wrapper — remove its own extra top padding */
 body:not(.sf-landing) .derivatives-trader {
-    padding-top: 84px !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Remove the trader's internal header top margin if any */
+body:not(.sf-landing) .derivatives-trader > .trade-header,
+body:not(.sf-landing) .derivatives-trader > .app-header {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
 }
 
 @media (max-width: 900px) {
@@ -374,5 +387,56 @@ body:not(.sf-landing) .derivatives-trader {
     }
     50% {
         opacity: 1;
+    }
+}
+
+
+/* ==========================================================================
+   LOGOUT BUTTON — sized to match nav tabs (not oversized)
+   ========================================================================== */
+.sf-section-nav__logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 0 24px;
+    height: auto;
+    align-self: center;
+    background: rgba(239, 68, 68, 0.12) !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+    border-radius: 6px;
+    color: #ef4444 !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.3);
+    line-height: 1;
+}
+
+.sf-section-nav__logout:hover {
+    background: rgba(239, 68, 68, 0.25) !important;
+    color: #fff !important;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+}
+
+.sf-section-nav__logout-icon {
+    font-size: 1.05rem !important;
+    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.5));
+}
+
+.sf-section-nav__logout-label {
+    letter-spacing: 0.03em;
+}
+
+@media (max-width: 900px) {
+    .sf-section-nav__logout {
+        padding: 0 14px;
+        font-size: 0.85rem !important;
+    }
+    .sf-section-nav__logout-icon {
+        font-size: 0.9rem !important;
     }
 }
