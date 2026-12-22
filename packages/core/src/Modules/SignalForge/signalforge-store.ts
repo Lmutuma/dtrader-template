@@ -73,7 +73,7 @@ export const DEFAULT_CARDS: TSignalForgeCard[] = [
         barrier: 5,
         reanalyze: 'every_trade',
         running: false,
-        conditions: [{ id: 'c1', lookback: 3, pattern: 'Over', trade: 'Over', operator: '≥', percent: 60 }],
+        conditions: [{ id: 'c1', lookback: 10, pattern: 'Over', trade: 'Over', operator: '≥', percent: 60 }],
     },
     {
         id: 'ou-pct',
