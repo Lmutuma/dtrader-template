@@ -2,6 +2,9 @@ import React from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { observer } from 'mobx-react-lite';
 
+import { requestRestLogout } from 'Services/logout';
+import { getStoredToken } from 'Services/oauth';
+
 import './section-nav.scss';
 
 type TSection = {
@@ -20,6 +23,22 @@ const SECTIONS: TSection[] = [
 const SectionNav = observer(() => {
     const history = useHistory();
     const location = useLocation();
+    const [is_logged_in, set_is_logged_in] = React.useState(() => !!getStoredToken());
+
+    React.useEffect(() => {
+        set_is_logged_in(!!getStoredToken());
+    }, [location.pathname]);
+
+    const handle_logout = async () => {
+        try {
+            await requestRestLogout();
+        } catch (err) {
+            // eslint-disable-next-line no-console
+            console.error('[Logout] error:', err);
+        }
+        // Force redirect to landing page
+        window.location.href = '/';
+    };
 
     const isActive = (path: string) => {
         if (path === '/trade') {
@@ -57,6 +76,12 @@ const SectionNav = observer(() => {
                     </button>
                 ))}
             </div>
+            {is_logged_in && (
+                <button className='sf-section-nav__logout' onClick={handle_logout} type='button' title='Log out'>
+                    <span className='sf-section-nav__logout-icon'>⏻</span>
+                    <span className='sf-section-nav__logout-label'>Log out</span>
+                </button>
+            )}
         </nav>
     );
 });
