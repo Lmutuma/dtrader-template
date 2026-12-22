@@ -1,7 +1,7 @@
 {
-    "name": "Deriv",
-    "short_name": "Deriv",
-    "description": "Deriv gives everyone an easy way to participate in the financial markets.",
+    "name": "Phil Trading Hub",
+    "short_name": "Phil Trading Hub",
+    "description": "Phil Trading Hub — Deriv trading platform with AI Analysis and SIGNALFORGE",
     "id": "/",
     "start_url": "{start_url_base}",
     "display": "standalone",
@@ -43,8 +43,8 @@
             "sizes": "512x512"
         }
     ],
-    "background_color": "#414652",
-    "theme_color": "#414652",
+    "background_color": "#080d1a",
+    "theme_color": "#3b82f6",
     "prefer_related_applications": false,
     "gcm_user_visible_only": true,
     "gcm_sender_id": "370236002280"

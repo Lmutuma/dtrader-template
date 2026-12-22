@@ -1,7 +1,7 @@
 {
     "name": "@deriv/trader",
     "version": "3.8.0",
-    "description": "Deriv content",
+    "description": "Phil Trading Hub \u2014 Deriv trading platform with AI Analysis and SIGNALFORGE",
     "main": "dist/trader/js/trader.js",
     "private": true,
     "scripts": {
@@ -15,17 +15,21 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/deriv-com/derivatives-trader.git"
+        "url": "https://github.com/lmutuma/dtrader-template.git"
     },
     "keywords": [
-        "deriv"
+        "phil-trading-hub",
+        "deriv",
+        "trading",
+        "ai",
+        "signalforge"
     ],
-    "author": "Deriv",
+    "author": "Phil Trading Hub",
     "license": "Apache-2.0",
     "bugs": {
-        "url": "https://github.com/deriv-com/derivatives-trader/issues"
+        "url": "https://github.com/lmutuma/dtrader-template/issues"
     },
-    "homepage": "https://github.com/deriv-com/derivatives-trader",
+    "homepage": "https://github.com/lmutuma/dtrader-template",
     "devDependencies": {
         "@babel/eslint-parser": "^7.25.1",
         "@babel/preset-react": "^7.24.7",
